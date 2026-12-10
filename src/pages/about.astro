@@ -1,0 +1,280 @@
+---
+import { Image } from 'astro:assets';
+import { ArrowRight, MapPin, MessageCircle, Phone } from 'lucide-astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import CTABand from '../components/CTABand.astro';
+import MapCard from '../components/MapCard.astro';
+import { business, waLink, waMessages } from '../config/business';
+import { images } from '../data/images';
+
+const title = 'About Mr Tours & Rent a Car | Faisalabad';
+const description =
+  'Learn about Mr Tours & Rent a Car, owned by Afsar Ali and based in Faisalabad — car rental and Northern Pakistan travel arrangements.';
+
+const breadcrumbs = [
+  { name: 'Home', href: '/' },
+  { name: 'About Us', href: '/about' },
+];
+
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'AboutPage',
+  name: 'About Mr Tours & Rent a Car',
+  url: `${business.siteUrl}/about`,
+  mainEntity: { '@id': `${business.siteUrl}/#business` },
+};
+
+const values = [
+  {
+    title: 'Comfort comes first',
+    text: 'A journey is better when the vehicle suits the road and the people in it. We start there.',
+  },
+  {
+    title: 'Clarity over claims',
+    text: 'We would rather confirm a detail than promise something we cannot. Availability, rates and inclusions are discussed openly.',
+  },
+  {
+    title: 'Local, and within reach',
+    text: 'A Faisalabad base, a real address and two phone numbers — with the owner involved in the conversation.',
+  },
+];
+---
+
+<BaseLayout title={title} description={description} breadcrumbs={breadcrumbs} schema={schema}>
+  <PageHero
+    eyebrow="About Mr Tours"
+    title="A local business with"
+    accent="a northern horizon."
+    description="Based in Faisalabad, arranging car rental and travel into the valleys and mountains of northern Pakistan."
+    image="hunza"
+    imageAlt="Autumn trees and mountain peaks in Hunza Valley, northern Pakistan"
+    breadcrumbs={breadcrumbs}
+  />
+
+  <!-- Story -->
+  <section class="shell py-16 lg:py-24" aria-labelledby="about-story">
+    <div class="grid gap-10 lg:grid-cols-12 lg:gap-16">
+      <div class="lg:col-span-7" data-reveal>
+        <p class="eyebrow">Our story</p>
+        <h2 id="about-story" class="display-md mt-5">
+          Two services,
+          <br />
+          <em class="italic text-gold-ink">one point of view.</em>
+        </h2>
+        <div class="mt-6 space-y-4 text-[0.95rem] leading-relaxed text-mist">
+          <p>
+            Mr Tours &amp; Rent a Car is owned by Afsar Ali and based on Satayana Road in
+            Faisalabad. The business brings together two things: vehicle rental for everyday and
+            long-distance travel, and tour arrangements for Pakistan’s northern valleys.
+          </p>
+          <p>
+            The idea is straightforward. Many travellers from Faisalabad want to head north but
+            are not sure where to begin — which vehicle to take, how to split the journey, where
+            to stop. Others simply need a reliable car for a few days. Both start with the same
+            conversation.
+          </p>
+          <p>
+            We focus on comfortable, convenient travel: a suitable vehicle, a route that makes
+            sense for the time available, and clear details before you set off.
+          </p>
+        </div>
+
+        <div class="mt-8 grid gap-5 border-t border-ink/10 pt-6 sm:grid-cols-2">
+          <div>
+            <p class="text-[0.58rem] font-bold uppercase tracking-[0.18em] text-gold-ink">
+              Owner
+            </p>
+            <p class="mt-1 font-display text-xl text-ink">Afsar Ali</p>
+          </div>
+          <div>
+            <p class="text-[0.58rem] font-bold uppercase tracking-[0.18em] text-gold-ink">
+              Business base
+            </p>
+            <p class="mt-1 text-[0.85rem] font-semibold leading-relaxed text-ink/80">
+              Satayana Rd, Faisalabad
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <div class="lg:col-span-5" data-reveal>
+        <div class="relative">
+          <div class="media aspect-[4/5] overflow-hidden rounded-[1.25rem]">
+            <Image
+              src={images['car-scenic']}
+              alt="A car travelling on an open road — illustrative vehicle photography"
+              widths={[480, 720, 960]}
+              sizes="(min-width: 1024px) 40vw, 100vw"
+              quality={80}
+              loading="lazy"
+              class="h-full w-full object-cover"
+            />
+          </div>
+          <div class="absolute -bottom-5 left-5 right-5 rounded-xl border border-ink/10 bg-white px-4 py-3.5 shadow-lg">
+            <div class="flex items-center gap-3">
+              <span class="flex h-10 w-10 items-center justify-center rounded-full bg-forest text-[0.72rem] font-bold text-gold-light">
+                AA
+              </span>
+              <div>
+                <p class="text-[0.84rem] font-semibold text-ink">Afsar Ali</p>
+                <p class="text-[0.62rem] uppercase tracking-[0.12em] text-mist">
+                  Owner, Mr Tours &amp; Rent a Car
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <p class="mt-10 text-[0.66rem] leading-relaxed text-mist/80">
+          The vehicle photograph above is illustrative and does not show a company-owned vehicle.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Owner note -->
+  <section class="border-y border-ink/10 bg-forest py-16 text-white lg:py-20">
+    <div class="shell grid gap-8 lg:grid-cols-12 lg:gap-16">
+      <div class="lg:col-span-4">
+        <p class="eyebrow eyebrow-light">A note from the owner</p>
+        <p class="mt-4 font-display text-2xl text-white">Afsar Ali</p>
+        <p class="mt-1 text-[0.66rem] uppercase tracking-[0.14em] text-white/40">
+          Owner, Mr Tours &amp; Rent a Car
+        </p>
+      </div>
+      <div class="lg:col-span-8">
+        <p class="font-display text-[clamp(1.35rem,2.4vw,1.9rem)] leading-[1.4] text-white/90">
+          “Travelling in comfort is not only about the car. It is about knowing the plan, having
+          someone to ask, and feeling that the details have been thought through.”
+        </p>
+        <p class="mt-6 max-w-xl text-[0.8rem] leading-relaxed text-white/45">
+          A statement from the business owner about how Mr Tours approaches travel arrangements.
+          It is not a customer testimonial.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Values -->
+  <section class="shell py-16 lg:py-24" aria-labelledby="values-title">
+    <div class="grid gap-10 lg:grid-cols-12 lg:gap-16">
+      <div class="lg:col-span-4">
+        <p class="eyebrow">How we work</p>
+        <h2 id="values-title" class="display-md mt-5">
+          What we try
+          <br />
+          <em class="italic text-gold-ink">to get right.</em>
+        </h2>
+      </div>
+      <div class="lg:col-span-8">
+        <div class="grid gap-8 sm:grid-cols-3">
+          {values.map((value, index) => (
+            <div class="border-t border-ink/15 pt-5" data-reveal>
+              <span class="font-display text-xl text-gold-ink/40">
+                {String(index + 1).padStart(2, '0')}
+              </span>
+              <h3 class="mt-2 font-display text-[1.18rem] leading-snug text-ink">{value.title}</h3>
+              <p class="mt-2 text-[0.82rem] leading-relaxed text-mist">{value.text}</p>
+            </div>
+          ))}
+        </div>
+
+        <div class="mt-10 rounded-[1.25rem] border border-ink/10 bg-white p-6">
+          <p class="text-[0.62rem] font-bold uppercase tracking-[0.18em] text-gold-ink">
+            What we do
+          </p>
+          <ul class="mt-4 divide-y divide-ink/10">
+            {[
+              { label: 'Car rental in Faisalabad', href: '/rent-a-car' },
+              { label: 'Northern Areas tours', href: '/tour-packages' },
+              { label: 'Customised travel arrangements', href: '/services' },
+            ].map((item) => (
+              <li>
+                <a
+                  href={item.href}
+                  class="flex items-center justify-between gap-4 py-3.5 text-[0.9rem] font-semibold text-ink transition hover:text-forest"
+                >
+                  {item.label}
+                  <ArrowRight size={15} class="text-gold-ink" aria-hidden="true" />
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Location & contact -->
+  <section class="border-y border-ink/10 bg-sand py-16 lg:py-24" aria-labelledby="visit-title">
+    <div class="shell">
+      <div class="grid gap-10 lg:grid-cols-12 lg:gap-16">
+        <div class="lg:col-span-5">
+          <p class="eyebrow">Find us</p>
+          <h2 id="visit-title" class="display-md mt-5">
+            Based in Faisalabad.
+            <br />
+            <em class="italic text-gold-ink">Easy to reach.</em>
+          </h2>
+          <p class="mt-5 text-[0.9rem] leading-relaxed text-mist">
+            Our base is on Satayana Road, near Fish Farm in Gulzar Colony. Call or message before
+            visiting so we can confirm the meeting point and timing.
+          </p>
+
+          <div class="mt-6 space-y-3">
+            <a
+              href={business.maps.shareUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="flex items-start gap-3 text-[0.88rem] leading-relaxed text-ink/80 transition hover:text-forest"
+            >
+              <MapPin size={17} class="mt-0.5 shrink-0 text-gold-ink" aria-hidden="true" />
+              {business.address.full}
+            </a>
+            <a
+              href={`tel:${business.phones.primary.tel}`}
+              class="flex items-center gap-3 text-[0.88rem] text-ink/80 transition hover:text-forest"
+            >
+              <Phone size={16} class="text-gold-ink" aria-hidden="true" />
+              {business.phones.primary.display}
+            </a>
+            <a
+              href={`tel:${business.phones.secondary.tel}`}
+              class="flex items-center gap-3 text-[0.88rem] text-ink/80 transition hover:text-forest"
+            >
+              <Phone size={16} class="text-gold-ink" aria-hidden="true" />
+              {business.phones.secondary.display}
+            </a>
+          </div>
+
+          <div class="mt-6 flex flex-wrap gap-2.5">
+            <a
+              href={waLink(business.phones.primary.whatsapp, waMessages.general)}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn btn-sm btn-forest"
+            >
+              <MessageCircle size={15} aria-hidden="true" />
+              WhatsApp us
+            </a>
+            <a href="/contact" class="btn btn-sm btn-outline-dark">Contact page</a>
+          </div>
+        </div>
+
+        <div class="lg:col-span-7" data-reveal>
+          <MapCard heightClass="h-[340px] sm:h-[440px] lg:h-[480px]" />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <CTABand
+    eyebrow="Plan with Mr Tours"
+    title="Let’s talk about"
+    accent="where you’re going."
+    description="Car rental or a northern tour — share the basics and we will take the conversation from there."
+    message={waMessages.general}
+    image="huny-autumn-road"
+    imageAlt="A road through autumn trees in Hunza, northern Pakistan"
+  />
+</BaseLayout>

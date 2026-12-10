@@ -1,0 +1,619 @@
+---
+import { Image } from 'astro:assets';
+import {
+  ArrowRight,
+  ArrowUpRight,
+  Check,
+  MapPin,
+  MessageCircle,
+  Phone,
+  ShieldCheck,
+} from 'lucide-astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import EnquiryForm from '../components/EnquiryForm.astro';
+import SectionHeading from '../components/SectionHeading.astro';
+import DestinationCard from '../components/DestinationCard.astro';
+import ServiceCard from '../components/ServiceCard.astro';
+import CTABand from '../components/CTABand.astro';
+import MapCard from '../components/MapCard.astro';
+import { business, waLink, waMessages } from '../config/business';
+import { images } from '../data/images';
+import { destinations } from '../data/destinations';
+import { vehicleCategories } from '../data/vehicles';
+import { coreServices } from '../data/services';
+
+const title = 'Mr Tours & Rent a Car | Car Rental & Tours in Faisalabad';
+const description =
+  'Rent a car in Faisalabad and plan Northern Pakistan tours with Mr Tours & Rent a Car. Hunza, Skardu, Naran, Kaghan, Swat, Kalam, Murree and Fairy Meadows.';
+
+const featured = destinations.filter((d) => d.featured).slice(0, 3);
+
+const whyPoints = [
+  {
+    title: 'A Faisalabad base',
+    text: 'Start your plan close to home with a business based in Faisalabad, Pakistan.',
+  },
+  {
+    title: 'A vehicle for the route',
+    text: 'From city journeys to mountain roads, we discuss the right category for your group and destination.',
+  },
+  {
+    title: 'Plans, not templates',
+    text: 'Travel arrangements are shaped around your dates, your stops and the people travelling with you.',
+  },
+  {
+    title: 'One clear conversation',
+    text: 'Send the details once, then continue directly on WhatsApp — no account, no form-filling twice.',
+  },
+];
+
+const steps = [
+  {
+    title: 'Tell us your plan',
+    text: 'Share your dates, destination, group size and whether you need a vehicle, a tour or both.',
+  },
+  {
+    title: 'We discuss the options',
+    text: 'We talk through the route, vehicle category and arrangements, then prepare a quote for your trip.',
+  },
+  {
+    title: 'Confirm the details',
+    text: 'Everything — from pickup to itinerary — is agreed with you directly before travel.',
+  },
+  {
+    title: 'Travel with a plan',
+    text: 'You set off with the arrangements documented in your WhatsApp conversation.',
+  },
+];
+---
+
+<BaseLayout title={title} description={description} overlayHeader>
+  <!-- ── HERO ─────────────────────────────────────────────────────────── -->
+  <section class="relative isolate overflow-hidden bg-forest-900 text-white" aria-labelledby="hero-title">
+    <Image
+      src={images['hero-karakoram']}
+      alt="The Karakoram Highway winding through a wide mountain valley in northern Pakistan"
+      widths={[640, 960, 1280, 1600, 1920]}
+      sizes="100vw"
+      quality={78}
+      loading="eager"
+      fetchpriority="high"
+      class="absolute inset-0 -z-20 h-full w-full object-cover object-[62%_center]"
+    />
+    <div class="absolute inset-0 -z-10 bg-gradient-to-r from-forest-900/95 via-forest-900/75 to-forest-900/20"></div>
+    <div class="absolute inset-0 -z-10 bg-gradient-to-t from-forest-900 via-forest-900/30 to-ink/55"></div>
+
+    <div class="shell relative flex min-h-[100svh] flex-col justify-end pb-12 pt-[112px] sm:pt-[124px] lg:justify-center lg:pb-20 lg:pt-[150px]">
+      <div class="grid items-center gap-12 lg:grid-cols-[1.08fr_0.92fr] lg:gap-14">
+        <div data-reveal>
+          <p class="eyebrow eyebrow-light">Faisalabad · Car rental &amp; tours</p>
+          <h1 id="hero-title" class="display-xl mt-6 text-white">
+            Explore Pakistan.
+            <br />
+            <em class="italic text-gold-light">Travel in comfort.</em>
+          </h1>
+          <p class="mt-6 max-w-xl text-[1.02rem] leading-relaxed text-white/75 sm:text-[1.08rem]">
+            Discover beautiful destinations across Pakistan with comfortable car rental and
+            personalised travel arrangements from Faisalabad.
+          </p>
+
+          <div class="mt-9 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+            <a href="/tour-packages" class="btn btn-gold">
+              Explore our tours
+              <ArrowRight size={17} stroke-width={1.9} aria-hidden="true" />
+            </a>
+            <a href="/rent-a-car" class="btn btn-outline-light">
+              Rent a car
+            </a>
+          </div>
+
+          <ul class="mt-8 flex flex-wrap items-center gap-x-5 gap-y-2.5 text-[0.62rem] font-bold uppercase tracking-[0.17em] text-white/55">
+            <li class="flex items-center gap-2">
+              <span class="h-1 w-1 rounded-full bg-gold" aria-hidden="true"></span>
+              Northern Areas focus
+            </li>
+            <li class="flex items-center gap-2">
+              <span class="h-1 w-1 rounded-full bg-gold" aria-hidden="true"></span>
+              Local Faisalabad base
+            </li>
+            <li class="flex items-center gap-2">
+              <span class="h-1 w-1 rounded-full bg-gold" aria-hidden="true"></span>
+              WhatsApp enquiries
+            </li>
+          </ul>
+        </div>
+
+        <div class="w-full max-w-lg justify-self-stretch lg:justify-self-end" data-reveal style="--reveal-delay:120ms">
+          <EnquiryForm
+            id="home-enquiry"
+            variant="quick"
+            submitLabel="Enquire on WhatsApp"
+            showNote={false}
+          />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── INTRODUCTION ────────────────────────────────────────────────── -->
+  <section class="shell py-20 lg:py-28" aria-labelledby="intro-title">
+    <div class="grid gap-12 lg:grid-cols-12 lg:gap-16">
+      <div class="lg:col-span-5" data-reveal>
+        <p class="eyebrow">Welcome to Mr Tours</p>
+        <h2 id="intro-title" class="display-lg mt-5">
+          Two ways to travel.
+          <br />
+          <em class="italic text-gold-ink">One considered plan.</em>
+        </h2>
+        <div class="mt-6 space-y-4 text-[0.95rem] leading-relaxed text-mist">
+          <p>
+            Mr Tours &amp; Rent a Car is a Faisalabad-based travel business owned by Afsar Ali. We
+            arrange vehicle hire for journeys around the city and across Pakistan, and plan tours
+            into the Northern Areas — from Hunza and Skardu to Naran, Kaghan, Swat, Kalam, Murree
+            and Fairy Meadows.
+          </p>
+          <p>
+            The approach is simple: tell us who is travelling, where you want to go and when. We
+            will discuss the plan with you directly on WhatsApp.
+          </p>
+        </div>
+
+        <dl class="mt-8 grid grid-cols-2 gap-x-6 gap-y-5 border-t border-ink/10 pt-6">
+          <div>
+            <dt class="text-[0.6rem] font-bold uppercase tracking-[0.18em] text-gold-ink">Owner</dt>
+            <dd class="mt-1 font-display text-lg text-ink">Afsar Ali</dd>
+          </div>
+          <div>
+            <dt class="text-[0.6rem] font-bold uppercase tracking-[0.18em] text-gold-ink">Based in</dt>
+            <dd class="mt-1 font-display text-lg text-ink">Faisalabad</dd>
+          </div>
+        </dl>
+
+        <a href="/about" class="text-link mt-8">
+          More about us
+        </a>
+      </div>
+
+      <div class="lg:col-span-7" data-reveal style="--reveal-delay:100ms">
+        <div class="grid grid-cols-2 gap-3 sm:gap-4">
+          <div class="media col-span-2 aspect-[16/9] overflow-hidden rounded-[1.25rem]">
+            <Image
+              src={images['fairy-nanga-parbat']}
+              alt="Nanga Parbat rising behind the forest and meadows near Fairy Meadows"
+              widths={[640, 960, 1280]}
+              sizes="(min-width: 1024px) 58vw, 100vw"
+              quality={80}
+              loading="lazy"
+              class="h-full w-full object-cover"
+            />
+          </div>
+          <div class="media aspect-square overflow-hidden rounded-[1.25rem]">
+            <Image
+              src={images['car-interior']}
+              alt="A driver’s view of the road from inside a comfortable car"
+              widths={[400, 640, 800]}
+              sizes="(min-width: 1024px) 29vw, 50vw"
+              quality={80}
+              loading="lazy"
+              class="h-full w-full object-cover"
+            />
+          </div>
+          <div class="media aspect-square overflow-hidden rounded-[1.25rem]">
+            <Image
+              src={images['attabad-lake']}
+              alt="Turquoise water at Attabad Lake in Hunza, surrounded by rocky mountains"
+              widths={[400, 640, 800]}
+              sizes="(min-width: 1024px) 29vw, 50vw"
+              quality={80}
+              loading="lazy"
+              class="h-full w-full object-cover"
+            />
+          </div>
+        </div>
+        <div class="mt-4 flex items-center justify-between gap-4 rounded-2xl border border-ink/10 bg-white px-5 py-4">
+          <div class="flex items-center gap-3">
+            <span class="flex h-9 w-9 items-center justify-center rounded-full bg-forest text-[0.7rem] font-bold tracking-wide text-gold-light">
+              AA
+            </span>
+            <div>
+              <p class="text-[0.8rem] font-semibold text-ink">Afsar Ali</p>
+              <p class="text-[0.66rem] uppercase tracking-[0.12em] text-mist">Owner, Mr Tours</p>
+            </div>
+          </div>
+          <p class="hidden text-right text-[0.68rem] leading-relaxed text-mist sm:block">
+            Car rental &amp; tours
+            <br />
+            Faisalabad, Pakistan
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── WHY MR TOURS ────────────────────────────────────────────────── -->
+  <section class="border-y border-ink/10 bg-sand py-20 lg:py-24" aria-labelledby="why-title">
+    <div class="shell">
+      <SectionHeading
+        id="why-title"
+        eyebrow="Why Mr Tours"
+        title="The details that make"
+        accent="a journey easier."
+        description="No complicated booking system and no invented promises — just a clear conversation about what you need and what can be arranged."
+      />
+
+      <div class="mt-12 grid gap-x-10 gap-y-10 sm:grid-cols-2 lg:mt-16">
+        {
+          whyPoints.map((point, index) => (
+            <div class="border-t border-ink/15 pt-6" data-reveal>
+              <div class="flex items-start justify-between gap-4">
+                <span class="font-display text-2xl text-gold-ink/60">
+                  {String(index + 1).padStart(2, '0')}
+                </span>
+              </div>
+              <h3 class="mt-4 font-display text-[1.35rem] text-ink">{point.title}</h3>
+              <p class="mt-2 max-w-md text-[0.88rem] leading-relaxed text-mist">{point.text}</p>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- ── CAR RENTAL ──────────────────────────────────────────────────── -->
+  <section class="relative isolate overflow-hidden bg-forest text-white" aria-labelledby="rental-title">
+    <div class="absolute inset-0 -z-10 opacity-[0.06]" aria-hidden="true">
+      <div class="absolute -right-1/4 top-0 h-full w-2/3 rounded-full bg-gold blur-[120px]"></div>
+    </div>
+    <div class="shell py-20 lg:py-28">
+      <div class="grid items-center gap-12 lg:grid-cols-2 lg:gap-16">
+        <div data-reveal>
+          <p class="eyebrow eyebrow-light">Rent a car</p>
+          <h2 id="rental-title" class="display-lg mt-5 text-white">
+            A comfortable way
+            <br />
+            <em class="italic text-gold-light">to get there.</em>
+          </h2>
+          <p class="mt-5 max-w-lg text-[0.98rem] leading-relaxed text-white/70">
+            From practical city cars to family vehicles, SUVs and group transport, we help you
+            choose a category that suits the journey — then confirm the details for your dates.
+          </p>
+
+          <ul class="mt-8 flex flex-wrap gap-2">
+            {
+              vehicleCategories.map((category) => (
+                <li>
+                  <a
+                    href="/rent-a-car"
+                    class="inline-flex items-center rounded-full border border-white/20 bg-white/[0.04] px-3.5 py-2 text-[0.7rem] font-semibold text-white/80 transition hover:border-gold hover:text-gold-light"
+                  >
+                    {category.name}
+                  </a>
+                </li>
+              ))
+            }
+          </ul>
+
+          <ul class="mt-8 space-y-3 border-t border-white/15 pt-6">
+            {[
+              'Vehicle category discussed before anything is confirmed',
+              'Pickup and route details agreed with you directly',
+              'A quote prepared for your specific journey',
+            ].map((item) => (
+              <li class="flex items-start gap-3 text-[0.86rem] text-white/75">
+                <Check size={16} class="mt-0.5 shrink-0 text-gold" aria-hidden="true" />
+                {item}
+              </li>
+            ))}
+          </ul>
+
+          <div class="mt-8 flex flex-col gap-3 sm:flex-row">
+            <a href="/rent-a-car" class="btn btn-gold">
+              Explore car rental
+              <ArrowRight size={16} aria-hidden="true" />
+            </a>
+            <a
+              href={waLink(business.phones.primary.whatsapp, waMessages.carRental)}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn btn-outline-light"
+            >
+              <MessageCircle size={16} aria-hidden="true" />
+              Ask about a vehicle
+            </a>
+          </div>
+        </div>
+
+        <div class="relative" data-reveal style="--reveal-delay:100ms">
+          <div class="pointer-events-none absolute -inset-3 rounded-[1.5rem] border border-gold/30 sm:-inset-4" aria-hidden="true"></div>
+          <figure class="media relative aspect-[4/3] overflow-hidden rounded-[1.25rem]">
+            <Image
+              src={images['car-scenic']}
+              alt="A car travelling on an open road at sunset — an illustrative vehicle photograph"
+              widths={[640, 960, 1280]}
+              sizes="(min-width: 1024px) 45vw, 100vw"
+              quality={80}
+              loading="lazy"
+              class="h-full w-full object-cover"
+            />
+            <figcaption class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-ink/85 to-transparent px-5 pb-4 pt-12 text-[0.62rem] leading-relaxed text-white/60">
+              Illustrative photograph. Not a company vehicle — actual vehicles are confirmed on
+              enquiry.
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── DESTINATIONS ────────────────────────────────────────────────── -->
+  <section class="shell py-20 lg:py-28" aria-labelledby="destinations-title">
+    <SectionHeading
+      id="destinations-title"
+      eyebrow="Northern Pakistan"
+      title="Places worth"
+      accent="taking the long way to."
+      description="A few of the destinations we plan travel to. Each journey is discussed around your dates and the season."
+    >
+      <a href="/destinations" class="text-link shrink-0">
+        All eight destinations
+      </a>
+    </SectionHeading>
+
+    <div class="mt-10 grid gap-4 lg:mt-14 lg:grid-cols-12">
+      <DestinationCard
+        destination={featured[0]}
+        index={1}
+        class="min-h-[440px] lg:col-span-7 lg:min-h-[600px]"
+        sizes="(min-width: 1024px) 58vw, 100vw"
+        reveal
+      />
+      <div class="grid gap-4 sm:grid-cols-2 lg:col-span-5 lg:grid-cols-1 lg:grid-rows-2">
+        {featured.slice(1).map((destination, index) => (
+          <DestinationCard
+            destination={destination}
+            index={index + 2}
+            class="min-h-[260px] sm:min-h-[280px] lg:h-full lg:min-h-0"
+            sizes="(min-width: 1024px) 40vw, (min-width: 640px) 50vw, 100vw"
+            reveal
+            revealDelay={(index + 1) * 100}
+          />
+        ))}
+      </div>
+    </div>
+
+    <div class="mt-6 flex flex-col gap-5 rounded-2xl border border-ink/10 bg-white px-5 py-5 sm:flex-row sm:items-center sm:justify-between sm:px-7" data-reveal>
+      <div>
+        <p class="text-[0.62rem] font-bold uppercase tracking-[0.18em] text-gold-ink">
+          Also arranging
+        </p>
+        <p class="mt-2 text-[0.88rem] text-ink/80">
+          Kaghan Valley · Swat · Kalam · Murree · Fairy Meadows
+        </p>
+      </div>
+      <a
+        href="/tour-packages#enquiry"
+        class="btn btn-outline-dark btn-sm shrink-0"
+      >
+        Request a custom quote
+        <ArrowUpRight size={14} aria-hidden="true" />
+      </a>
+    </div>
+  </section>
+
+  <!-- ── SERVICES ────────────────────────────────────────────────────── -->
+  <section class="border-y border-ink/10 bg-sand py-20 lg:py-28" aria-labelledby="services-title">
+    <div class="shell">
+      <SectionHeading
+        id="services-title"
+        eyebrow="Our services"
+        title="Three ways we can"
+        accent="help you travel."
+        description="Car rental, Northern Areas tours and customised travel arrangements — the core of what Mr Tours does."
+      >
+        <a href="/services" class="text-link shrink-0">All services</a>
+      </SectionHeading>
+
+      <div class="mt-10 grid gap-5 md:grid-cols-2 lg:mt-14 lg:grid-cols-3">
+        {coreServices.map((service, index) => (
+          <ServiceCard service={service} index={index + 1} reveal revealDelay={index * 90} />
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- ── HOW IT WORKS ────────────────────────────────────────────────── -->
+  <section class="shell py-20 lg:py-28" aria-labelledby="process-title">
+    <SectionHeading
+      id="process-title"
+      eyebrow="How booking works"
+      title="From first message"
+      accent="to final plan."
+      description="A straightforward enquiry process, handled by a person rather than an automated booking engine."
+    />
+
+    <ol class="mt-12 grid gap-8 sm:grid-cols-2 lg:mt-16 lg:grid-cols-4 lg:gap-6">
+      {
+        steps.map((step, index) => (
+          <li class="relative border-t border-ink/15 pt-6" data-reveal>
+            <span class="font-display text-[2.2rem] leading-none text-gold-ink/35">
+              {String(index + 1).padStart(2, '0')}
+            </span>
+            <h3 class="mt-4 font-display text-[1.3rem] text-ink">{step.title}</h3>
+            <p class="mt-2 text-[0.86rem] leading-relaxed text-mist">{step.text}</p>
+          </li>
+        ))
+      }
+    </ol>
+
+    <div class="mt-10 flex flex-wrap items-center gap-3 rounded-2xl bg-forest/[0.05] px-5 py-4 text-[0.8rem] text-ink/70 sm:px-6">
+      <ShieldCheck size={17} class="shrink-0 text-forest" aria-hidden="true" />
+      <p>
+        No booking is confirmed until the details have been discussed with you. This website
+        prepares a WhatsApp message — it does not take payments.
+      </p>
+    </div>
+  </section>
+
+  <!-- ── PERSONAL APPROACH ───────────────────────────────────────────── -->
+  <section class="shell pb-20 lg:pb-28" aria-labelledby="approach-title">
+    <div class="grid overflow-hidden rounded-[1.5rem] border border-ink/10 bg-white lg:grid-cols-2">
+      <div class="relative min-h-[320px] lg:min-h-full">
+        <Image
+          src={images['road-valley']}
+          alt="A quiet road running through a wide valley in northern Pakistan"
+          widths={[640, 960, 1280]}
+          sizes="(min-width: 1024px) 50vw, 100vw"
+          quality={80}
+          loading="lazy"
+          class="absolute inset-0 h-full w-full object-cover"
+        />
+        <div class="absolute inset-0 bg-gradient-to-t from-forest-900/70 via-transparent to-transparent"></div>
+        <div class="absolute bottom-5 left-5 right-5 flex items-center gap-3 rounded-xl bg-white/95 px-4 py-3 shadow-lg backdrop-blur-sm">
+          <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-forest text-[0.7rem] font-bold text-gold-light">
+            AA
+          </span>
+          <div>
+            <p class="text-[0.8rem] font-semibold text-ink">Afsar Ali</p>
+            <p class="text-[0.64rem] uppercase tracking-[0.12em] text-mist">Owner</p>
+          </div>
+          <a
+            href={`tel:${business.phones.primary.tel}`}
+            class="ml-auto inline-flex h-9 w-9 items-center justify-center rounded-full border border-ink/10 text-forest transition hover:border-gold hover:text-gold-ink"
+            aria-label={`Call Afsar Ali on ${business.phones.primary.display}`}
+          >
+            <Phone size={15} aria-hidden="true" />
+          </a>
+        </div>
+      </div>
+
+      <div class="p-7 sm:p-10 lg:p-12" data-reveal>
+        <p class="eyebrow">Our approach</p>
+        <h2 id="approach-title" class="display-md mt-5">
+          A personal business,
+          <br />
+          <em class="italic text-gold-ink">built around the journey.</em>
+        </h2>
+        <p class="mt-5 text-[0.93rem] leading-relaxed text-mist">
+          Mr Tours is owned and run from Faisalabad by Afsar Ali. The focus is on comfortable,
+          convenient travel: a suitable vehicle, a route that makes sense, and clear answers
+          before you set off.
+        </p>
+        <p class="mt-4 text-[0.93rem] leading-relaxed text-mist">
+          Whether it is a short rental or a multi-day tour into the mountains, the same principle
+          applies — the plan should fit the people travelling, not the other way around.
+        </p>
+
+        <ul class="mt-7 space-y-3 border-t border-ink/10 pt-6">
+          {[
+            'Clear details before you commit',
+            'Arrangements discussed around your group',
+            'A real Faisalabad address and two contact numbers',
+          ].map((item) => (
+            <li class="flex items-start gap-3 text-[0.86rem] text-ink/80">
+              <Check size={16} class="mt-0.5 shrink-0 text-gold-ink" aria-hidden="true" />
+              {item}
+            </li>
+          ))}
+        </ul>
+
+        <a href="/about" class="text-link mt-8">Read our story</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── CTA ─────────────────────────────────────────────────────────── -->
+  <CTABand
+    eyebrow="Have a destination in mind?"
+    title="Tell us where you want to go,"
+    accent="and when."
+    description="Send your dates, destination and group size. We will reply with a plan and a quote prepared for your trip — not a generic package."
+    message={waMessages.general}
+    image="huny-autumn-road"
+  />
+
+  <!-- ── CONTACT & MAP ───────────────────────────────────────────────── -->
+  <section class="shell py-20 lg:py-28" aria-labelledby="contact-title">
+    <SectionHeading
+      id="contact-title"
+      eyebrow="Contact & location"
+      title="Start the"
+      accent="conversation."
+      description="Call, message or visit the area around our Faisalabad base. We are happy to talk through a plan before you decide."
+    >
+      <a href="/contact" class="text-link shrink-0">Contact page</a>
+    </SectionHeading>
+
+    <div class="mt-10 grid gap-6 lg:grid-cols-12">
+      <div class="space-y-4 lg:col-span-5">
+        <div class="card p-5 sm:p-6">
+          <p class="text-[0.6rem] font-bold uppercase tracking-[0.18em] text-gold-ink">Call</p>
+          <div class="mt-3 space-y-2">
+            <a
+              href={`tel:${business.phones.primary.tel}`}
+              class="flex items-center gap-3 font-display text-[1.2rem] text-ink transition hover:text-forest"
+            >
+              <Phone size={17} class="text-forest" aria-hidden="true" />
+              {business.phones.primary.display}
+            </a>
+            <a
+              href={`tel:${business.phones.secondary.tel}`}
+              class="flex items-center gap-3 font-display text-[1.2rem] text-ink transition hover:text-forest"
+            >
+              <Phone size={17} class="text-forest" aria-hidden="true" />
+              {business.phones.secondary.display}
+            </a>
+          </div>
+        </div>
+
+        <div class="card flex flex-col justify-between gap-4 p-5 sm:p-6">
+          <div>
+            <p class="text-[0.6rem] font-bold uppercase tracking-[0.18em] text-gold-ink">WhatsApp</p>
+            <p class="mt-2 text-[0.86rem] leading-relaxed text-mist">
+              Send an enquiry with your dates and destination. Choose either contact number.
+            </p>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <a
+              href={waLink(business.phones.primary.whatsapp, waMessages.general)}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn btn-sm btn-forest"
+            >
+              <MessageCircle size={15} aria-hidden="true" />
+              Primary
+            </a>
+            <a
+              href={waLink(business.phones.secondary.whatsapp, waMessages.general)}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn btn-sm btn-outline-dark"
+            >
+              <MessageCircle size={15} aria-hidden="true" />
+              Secondary
+            </a>
+          </div>
+        </div>
+
+        <div class="card p-5 sm:p-6">
+          <p class="text-[0.6rem] font-bold uppercase tracking-[0.18em] text-gold-ink">Address</p>
+          <p class="mt-2 flex items-start gap-3 text-[0.88rem] leading-relaxed text-ink/80">
+            <MapPin size={16} class="mt-0.5 shrink-0 text-forest" aria-hidden="true" />
+            {business.address.full}
+          </p>
+          <a
+            href={business.maps.shareUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="text-link mt-4 text-[0.66rem]"
+          >
+            Open in Google Maps
+          </a>
+        </div>
+      </div>
+
+      <div class="lg:col-span-7" data-reveal>
+        <MapCard heightClass="h-[360px] sm:h-[460px] lg:h-[520px]" />
+      </div>
+    </div>
+  </section>
+</BaseLayout>

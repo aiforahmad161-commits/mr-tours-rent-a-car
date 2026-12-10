@@ -1,0 +1,16 @@
+# Cloudflare deployment configuration — Mr Tours & Rent a Car
+#
+# This is a fully static Astro site (astro.config.mjs → output: 'static').
+# The production build writes to ./dist, which Cloudflare Pages should publish.
+#
+# Cloudflare Pages project settings (dashboard → Settings → Builds & deployments):
+#   Framework preset:        Astro
+#   Build command:           npm run build
+#   Build output directory:  dist
+#   Root directory:          /
+#
+# `pages_build_output_dir` lets `wrangler deploy` / `wrangler pages deploy`
+# publish the same ./dist output when deploying from the CLI or CI.
+
+name = "mr-tours-rent-a-car"
+pages_build_output_dir = "./dist"

@@ -1,0 +1,63 @@
+---
+import { ArrowLeft, Compass, MessageCircle } from 'lucide-astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { business, waLink, waMessages } from '../config/business';
+import { destinations } from '../data/destinations';
+
+const title = 'Page Not Found | Mr Tours & Rent a Car';
+const description = 'The page you were looking for could not be found.';
+---
+
+<BaseLayout title={title} description={description} noindex>
+  <section class="relative isolate overflow-hidden bg-forest-900 text-white">
+    <div class="absolute inset-0 -z-10 bg-gradient-to-b from-forest-900 via-forest to-forest-900"></div>
+    <div class="shell flex min-h-[68vh] flex-col justify-center py-20 lg:py-28">
+      <p class="font-display text-[clamp(4rem,12vw,8rem)] leading-none text-gold/25">404</p>
+      <p class="eyebrow eyebrow-light mt-2">Off the map</p>
+      <h1 class="display-lg mt-5 max-w-2xl text-white">
+        This road doesn’t
+        <br />
+        <em class="italic text-gold-light">lead anywhere.</em>
+      </h1>
+      <p class="mt-5 max-w-lg text-[0.98rem] leading-relaxed text-white/65">
+        The page may have moved, or the address may be incorrect. These links will get you back on
+        the route.
+      </p>
+
+      <div class="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+        <a href="/" class="btn btn-gold">
+          <ArrowLeft size={16} aria-hidden="true" />
+          Back to home
+        </a>
+        <a
+          href={waLink(business.phones.primary.whatsapp, waMessages.general)}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn btn-outline-light"
+        >
+          <MessageCircle size={16} aria-hidden="true" />
+          Ask us on WhatsApp
+        </a>
+      </div>
+
+      <div class="mt-12 border-t border-white/15 pt-6">
+        <p class="flex items-center gap-2 text-[0.6rem] font-bold uppercase tracking-[0.18em] text-white/40">
+          <Compass size={14} aria-hidden="true" />
+          Popular destinations
+        </p>
+        <ul class="mt-4 flex flex-wrap gap-2">
+          {destinations.slice(0, 6).map((destination) => (
+            <li>
+              <a
+                href={`/destinations#${destination.slug}`}
+                class="inline-flex rounded-full border border-white/15 px-3.5 py-2 text-[0.7rem] font-semibold text-white/75 transition hover:border-gold hover:text-gold-light"
+              >
+                {destination.name}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

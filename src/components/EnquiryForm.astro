@@ -1,0 +1,724 @@
+---
+import { Check, MessageCircle, ShieldCheck } from 'lucide-astro';
+import {
+  business,
+  waLink,
+  whatsappNumbers,
+} from '../config/business';
+import { vehicleCategoryNames } from '../data/vehicles';
+
+type Variant = 'quick' | 'rental' | 'tour' | 'contact';
+type FieldType = 'text' | 'tel' | 'date' | 'select' | 'textarea';
+
+interface Field {
+  name: string;
+  label: string;
+  type: FieldType;
+  required?: boolean;
+  placeholder?: string;
+  options?: string[];
+  autocomplete?: string;
+  span?: 1 | 2;
+  rows?: number;
+  hint?: string;
+  validate?: 'name' | 'phone' | 'date' | 'return';
+}
+
+interface Props {
+  id: string;
+  variant?: Variant;
+  title?: string;
+  description?: string;
+  submitLabel?: string;
+  class?: string;
+  defaultDestination?: string;
+  defaultService?: string;
+  showNote?: boolean;
+}
+
+const {
+  id,
+  variant = 'contact',
+  title,
+  description,
+  submitLabel = 'Send enquiry on WhatsApp',
+  class: className = '',
+  defaultDestination = '',
+  defaultService = '',
+  showNote = true,
+} = Astro.props;
+
+const destinationOptions = [...business.destinationNames, 'Other destination', 'Not sure yet'];
+const serviceOptions = ['Car rental', 'Tour package', 'Customised trip', 'Other enquiry'];
+const travellerOptions = ['1–2 travellers', '3–4 travellers', '5–6 travellers', '7–10 travellers', 'More than 10'];
+
+const fieldsByVariant: Record<Variant, Field[]> = {
+  quick: [
+    {
+      name: 'service',
+      label: 'Service type',
+      type: 'select',
+      required: true,
+      options: serviceOptions,
+      placeholder: 'Select a service',
+      span: 1,
+    },
+    {
+      name: 'destination',
+      label: 'Destination',
+      type: 'select',
+      required: true,
+      options: destinationOptions,
+      placeholder: 'Where would you like to go?',
+      span: 1,
+    },
+    {
+      name: 'date',
+      label: 'Travel date',
+      type: 'date',
+      hint: 'Approximate is fine — optional.',
+      span: 1,
+    },
+    {
+      name: 'passengers',
+      label: 'Passengers',
+      type: 'select',
+      required: true,
+      options: ['1–2', '3–4', '5–6', '7–10', 'More than 10'],
+      placeholder: 'How many?',
+      span: 1,
+    },
+  ],
+  rental: [
+    {
+      name: 'name',
+      label: 'Your name',
+      type: 'text',
+      required: true,
+      placeholder: 'Full name',
+      autocomplete: 'name',
+      validate: 'name',
+    },
+    {
+      name: 'phone',
+      label: 'Contact number',
+      type: 'tel',
+      required: true,
+      placeholder: 'e.g. +92 300 0000000',
+      autocomplete: 'tel',
+      validate: 'phone',
+    },
+    {
+      name: 'vehicle',
+      label: 'Vehicle category',
+      type: 'select',
+      required: true,
+      options: vehicleCategoryNames,
+      placeholder: 'Select a category',
+    },
+    {
+      name: 'pickup',
+      label: 'Pickup location',
+      type: 'text',
+      required: true,
+      placeholder: 'e.g. Faisalabad',
+      autocomplete: 'address-level2',
+    },
+    {
+      name: 'destination',
+      label: 'Destination',
+      type: 'text',
+      required: true,
+      placeholder: 'e.g. Hunza Valley',
+      span: 2,
+    },
+    {
+      name: 'travelDate',
+      label: 'Travel date',
+      type: 'date',
+      required: true,
+      validate: 'date',
+    },
+    {
+      name: 'returnDate',
+      label: 'Return date',
+      type: 'date',
+      hint: 'Leave blank for one-way plans.',
+      validate: 'return',
+    },
+    {
+      name: 'requirements',
+      label: 'Additional requirements',
+      type: 'textarea',
+      placeholder: 'Luggage, number of passengers, driver preference, child seat — anything helpful.',
+      span: 2,
+      rows: 3,
+    },
+  ],
+  tour: [
+    {
+      name: 'name',
+      label: 'Your name',
+      type: 'text',
+      required: true,
+      placeholder: 'Full name',
+      autocomplete: 'name',
+      validate: 'name',
+    },
+    {
+      name: 'phone',
+      label: 'Contact number',
+      type: 'tel',
+      required: true,
+      placeholder: 'e.g. +92 300 0000000',
+      autocomplete: 'tel',
+      validate: 'phone',
+    },
+    {
+      name: 'destination',
+      label: 'Preferred destination',
+      type: 'select',
+      required: true,
+      options: destinationOptions,
+      placeholder: 'Select a destination',
+    },
+    {
+      name: 'departure',
+      label: 'Departure city',
+      type: 'text',
+      required: true,
+      placeholder: 'e.g. Faisalabad',
+      autocomplete: 'address-level2',
+    },
+    {
+      name: 'travelDate',
+      label: 'Travel date',
+      type: 'date',
+      required: true,
+      validate: 'date',
+    },
+    {
+      name: 'travellers',
+      label: 'Travellers',
+      type: 'select',
+      required: true,
+      options: travellerOptions,
+      placeholder: 'How many?',
+    },
+    {
+      name: 'preferences',
+      label: 'Trip preferences',
+      type: 'textarea',
+      placeholder: 'Pace of travel, places that matter to you, hotel style, photography, family needs…',
+      rows: 2,
+      span: 1,
+    },
+    {
+      name: 'message',
+      label: 'Additional message',
+      type: 'textarea',
+      placeholder: 'Anything else we should know?',
+      rows: 2,
+      span: 1,
+    },
+  ],
+  contact: [
+    {
+      name: 'name',
+      label: 'Your name',
+      type: 'text',
+      required: true,
+      placeholder: 'Full name',
+      autocomplete: 'name',
+      validate: 'name',
+    },
+    {
+      name: 'phone',
+      label: 'Contact number',
+      type: 'tel',
+      required: true,
+      placeholder: 'e.g. +92 300 0000000',
+      autocomplete: 'tel',
+      validate: 'phone',
+    },
+    {
+      name: 'subject',
+      label: 'What is this about?',
+      type: 'select',
+      required: true,
+      options: serviceOptions,
+      placeholder: 'Select an option',
+      span: 2,
+    },
+    {
+      name: 'message',
+      label: 'Your message',
+      type: 'textarea',
+      required: true,
+      placeholder: 'Tell us about your plans, dates or the question you have.',
+      rows: 4,
+      span: 2,
+    },
+  ],
+};
+
+const fields = fieldsByVariant[variant];
+
+const titles: Record<Variant, string> = {
+  quick: 'Plan your journey',
+  rental: 'Rental enquiry',
+  tour: 'Request a custom quote',
+  contact: 'Send an enquiry',
+};
+
+const descriptions: Record<Variant, string> = {
+  quick: 'Share the basics. We will continue the conversation on WhatsApp.',
+  rental: 'Tell us about your trip. We will reply with the options available for your dates.',
+  tour: 'Every tour is quoted individually. Send your plan and we will prepare a custom quote.',
+  contact: 'Complete the form and continue on WhatsApp. We will reply as soon as we can.',
+};
+
+const heading = title ?? titles[variant];
+const blurb = description ?? descriptions[variant];
+const defaultContact = business.phones.primary.whatsapp;
+
+const errorId = (name: string) => `${id}-${name}-error`;
+const hintId = (name: string) => `${id}-${name}-hint`;
+---
+
+<div class:list={['overflow-hidden rounded-[1.5rem] border border-ink/10 bg-white shadow-[0_30px_70px_-45px_rgba(23,26,29,0.55)]', className]}>
+  <div class="border-b border-ink/10 px-5 py-5 sm:px-7">
+    <div class="flex items-start gap-3">
+      <span class="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-gold/15 text-gold-ink">
+        <MessageCircle size={16} stroke-width={1.8} aria-hidden="true" />
+      </span>
+      <div>
+        <h2 class="font-display text-[1.35rem] leading-tight text-ink">{heading}</h2>
+        <p class="mt-1 max-w-md text-[0.78rem] leading-relaxed text-mist">{blurb}</p>
+      </div>
+    </div>
+  </div>
+
+  <form
+    id={id}
+    class="px-5 py-5 sm:px-7 sm:py-6"
+    data-enquiry-form
+    data-variant={variant}
+    data-wa-primary={business.phones.primary.whatsapp}
+    data-wa-secondary={business.phones.secondary.whatsapp}
+    novalidate
+  >
+    <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+      {
+        fields.map((field) => (
+          <div class:list={[field.span === 2 || field.type === 'textarea' ? 'sm:col-span-2' : '']}>
+            <label for={`${id}-${field.name}`} class="field-label">
+              {field.label}
+              {field.required ? (
+                <span class="ml-0.5 text-gold-ink" aria-hidden="true">*</span>
+              ) : (
+                <span class="ml-1.5 text-[0.6rem] font-semibold normal-case tracking-normal text-mist/80">
+                  optional
+                </span>
+              )}
+            </label>
+
+            {field.type === 'select' ? (
+              <>
+                <select
+                  id={`${id}-${field.name}`}
+                  name={field.name}
+                  class="field-input"
+                  required={field.required}
+                  aria-required={field.required ? 'true' : undefined}
+                  aria-describedby={field.hint ? hintId(field.name) : undefined}
+                  data-field
+                  data-label={field.label}
+                  data-required={field.required ? 'true' : undefined}
+                  data-destination-select={field.name === 'destination' ? 'true' : undefined}
+                >
+                  <option
+                    value=""
+                    disabled
+                    selected={
+                      !(field.name === 'destination'
+                        ? defaultDestination
+                        : field.name === 'service'
+                          ? defaultService
+                          : '')
+                    }
+                  >
+                    {field.placeholder ?? 'Select an option'}
+                  </option>
+                  {field.options?.map((option) => (
+                    <option
+                      value={option}
+                      selected={
+                        (field.name === 'destination' && option === defaultDestination) ||
+                        (field.name === 'service' && option === defaultService)
+                      }
+                    >
+                      {option}
+                    </option>
+                  ))}
+                </select>
+              </>
+            ) : field.type === 'textarea' ? (
+              <textarea
+                id={`${id}-${field.name}`}
+                name={field.name}
+                class="field-input resize-y"
+                rows={field.rows ?? 3}
+                placeholder={field.placeholder}
+                required={field.required}
+                aria-required={field.required ? 'true' : undefined}
+                aria-describedby={field.hint ? hintId(field.name) : undefined}
+                data-field
+                data-label={field.label}
+                data-required={field.required ? 'true' : undefined}
+              ></textarea>
+            ) : (
+              <input
+                id={`${id}-${field.name}`}
+                name={field.name}
+                type={field.type}
+                class="field-input"
+                placeholder={field.placeholder}
+                autocomplete={field.autocomplete}
+                required={field.required}
+                aria-required={field.required ? 'true' : undefined}
+                aria-describedby={field.hint ? hintId(field.name) : undefined}
+                inputmode={field.type === 'tel' ? 'tel' : undefined}
+                data-field
+                data-label={field.label}
+                data-required={field.required ? 'true' : undefined}
+                data-validate={field.validate}
+                data-no-past={field.type === 'date' && field.validate === 'date' ? 'true' : undefined}
+                data-after={field.name === 'returnDate' ? `${id}-travelDate` : undefined}
+              />
+            )}
+
+            {field.hint && (
+              <p id={hintId(field.name)} class="field-hint">{field.hint}</p>
+            )}
+            <p id={errorId(field.name)} class="field-error" data-error-for={field.name} hidden></p>
+          </div>
+        ))
+      }
+    </div>
+
+    <fieldset class="mt-5">
+      <legend class="field-label">Send to</legend>
+      <div class="grid grid-cols-2 gap-2">
+        {
+          whatsappNumbers.map((contact) => (
+            <label class="cursor-pointer">
+              <input
+                type="radio"
+                name={`${id}-contact`}
+                value={contact.whatsapp}
+                data-contact
+                data-label={contact.label}
+                class="peer sr-only"
+                checked={contact.whatsapp === defaultContact}
+              />
+              <span class="flex flex-col rounded-xl border border-ink/15 bg-white px-3 py-2.5 text-ink transition peer-checked:border-forest peer-checked:bg-forest peer-checked:text-white peer-focus-visible:outline peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-gold-ink">
+                <span class="text-[0.56rem] font-bold uppercase tracking-[0.16em] opacity-70">
+                  {contact.label}
+                </span>
+                <span class="mt-0.5 text-[0.72rem] font-semibold">{contact.display}</span>
+              </span>
+            </label>
+          ))
+        }
+      </div>
+      <p class="field-hint">Choose which WhatsApp number should receive your enquiry.</p>
+    </fieldset>
+
+    <div class="mt-5">
+      <button type="submit" class="btn btn-gold w-full" data-submit>
+        <MessageCircle size={17} stroke-width={1.9} aria-hidden="true" />
+        <span data-submit-label>{submitLabel}</span>
+      </button>
+    </div>
+
+    <p class="mt-3 flex items-start gap-2 text-[0.68rem] leading-relaxed text-mist">
+      <ShieldCheck size={14} class="mt-0.5 shrink-0 text-forest" aria-hidden="true" />
+      <span>
+        This opens WhatsApp with your details filled in. Nothing is sent automatically and no
+        payment is taken on this website.
+      </span>
+    </p>
+
+    {
+      showNote && variant === 'rental' && (
+        <p class="mt-2 text-[0.68rem] leading-relaxed text-mist">
+          Rates and availability are confirmed for your specific dates — no prices are shown
+          online.
+        </p>
+      )
+    }
+    {
+      showNote && variant === 'tour' && (
+        <p class="mt-2 text-[0.68rem] leading-relaxed text-mist">
+          Package inclusions and pricing are prepared per enquiry. Nothing is assumed until it is
+          confirmed with you.
+        </p>
+      )
+    }
+
+    <div
+      class="mt-4 hidden rounded-xl border border-forest/25 bg-forest/[0.06] p-4"
+      data-form-success
+      role="status"
+      aria-live="polite"
+    >
+      <p class="flex items-center gap-2 text-[0.82rem] font-bold text-forest">
+        <Check size={16} aria-hidden="true" />
+        WhatsApp is opening
+      </p>
+      <p class="mt-1.5 text-[0.75rem] leading-relaxed text-ink/70">
+        Press send in WhatsApp to deliver your enquiry. If WhatsApp did not open, use the link
+        below.
+      </p>
+      <a
+        data-wa-fallback
+        href={waLink(business.phones.primary.whatsapp, '')}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="mt-2 inline-flex items-center gap-1.5 text-[0.7rem] font-bold uppercase tracking-[0.12em] text-forest underline decoration-forest/30 underline-offset-4"
+      >
+        Open WhatsApp again
+      </a>
+    </div>
+
+    <div
+      class="mt-3 hidden rounded-xl border border-[#b3261e]/25 bg-[#b3261e]/[0.05] px-4 py-3 text-[0.75rem] font-semibold leading-relaxed text-[#8f1a14]"
+      data-form-error
+      role="alert"
+    ></div>
+
+    <noscript>
+      <p class="mt-4 rounded-xl bg-sand p-4 text-[0.75rem] leading-relaxed text-ink/75">
+        JavaScript is needed to prepare the WhatsApp message. You can still call us on{' '}
+        <a href={`tel:${business.phones.primary.tel}`} class="font-semibold underline">
+          {business.phones.primary.display}
+        </a>{' '}
+        or{' '}
+        <a href={`tel:${business.phones.secondary.tel}`} class="font-semibold underline">
+          {business.phones.secondary.display}
+        </a>
+        .
+      </p>
+    </noscript>
+  </form>
+</div>
+
+<script>
+  type FieldElement = HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement;
+
+  const dateFormatter = new Intl.DateTimeFormat('en-GB', {
+    day: 'numeric',
+    month: 'short',
+    year: 'numeric',
+  });
+
+  const localToday = () => {
+    const now = new Date();
+    const offset = now.getTimezoneOffset();
+    return new Date(now.getTime() - offset * 60_000).toISOString().slice(0, 10);
+  };
+
+  const formatDate = (value: string) => {
+    const parsed = new Date(`${value}T12:00:00`);
+    return Number.isNaN(parsed.getTime()) ? value : dateFormatter.format(parsed);
+  };
+
+  const digitsOf = (value: string) => value.replace(/\D/g, '');
+
+  const validateField = (el: FieldElement): string | null => {
+    const value = el.value.trim();
+    const required = el.dataset.required === 'true';
+    const kind = el.dataset.validate;
+
+    if (required && !value) {
+      if (el.tagName === 'SELECT') return 'Please choose an option.';
+      return 'This field is required.';
+    }
+    if (!value) return null;
+
+    if (kind === 'name' && value.length < 2) {
+      return 'Please enter your name.';
+    }
+    if (kind === 'phone') {
+      const digits = digitsOf(value);
+      if (!/^\+?[0-9\s\-()]+$/.test(value) || digits.length < 9 || digits.length > 15) {
+        return 'Enter a valid contact number with at least 9 digits.';
+      }
+    }
+    if (kind === 'date') {
+      if (value < localToday()) return 'Please choose today or a future date.';
+    }
+    if (kind === 'return') {
+      const after = document.getElementById(el.dataset.after ?? '') as HTMLInputElement | null;
+      if (after?.value && value < after.value) {
+        return 'The return date should be on or after the travel date.';
+      }
+    }
+    return null;
+  };
+
+  const setFieldError = (el: FieldElement, message: string | null) => {
+    const form = el.closest('form');
+    const error = form?.querySelector<HTMLElement>(`[data-error-for="${el.name}"]`);
+    if (!error) return;
+    if (message) {
+      error.textContent = message;
+      error.hidden = false;
+      el.setAttribute('aria-invalid', 'true');
+      el.setAttribute('aria-describedby', error.id);
+    } else {
+      error.textContent = '';
+      error.hidden = true;
+      el.removeAttribute('aria-invalid');
+    }
+  };
+
+  document.querySelectorAll<HTMLFormElement>('form[data-enquiry-form]').forEach((form) => {
+    const fields = Array.from(form.querySelectorAll<FieldElement>('[data-field]'));
+    const success = form.querySelector<HTMLElement>('[data-form-success]');
+    const failure = form.querySelector<HTMLElement>('[data-form-error]');
+    const fallback = form.querySelector<HTMLAnchorElement>('[data-wa-fallback]');
+    const submit = form.querySelector<HTMLButtonElement>('[data-submit]');
+    const submitLabel = form.querySelector<HTMLElement>('[data-submit-label]');
+    const originalLabel = submitLabel?.textContent ?? 'Send enquiry on WhatsApp';
+    const today = localToday();
+
+    fields.forEach((field) => {
+      if (field.matches('input[type="date"][data-no-past]')) {
+        (field as HTMLInputElement).min = today;
+      }
+      if (field.matches('input[type="date"][data-after]')) {
+        const after = document.getElementById(field.dataset.after ?? '');
+        if (after) (field as HTMLInputElement).min = (after as HTMLInputElement).value || today;
+      }
+
+      const clear = () => {
+        if (field.getAttribute('aria-invalid') === 'true') setFieldError(field, null);
+        if (failure) {
+          failure.hidden = true;
+          failure.textContent = '';
+        }
+      };
+      field.addEventListener('input', clear);
+      field.addEventListener('change', clear);
+      field.addEventListener('blur', () => {
+        if (field.getAttribute('aria-invalid') === 'true') {
+          setFieldError(field, validateField(field));
+        }
+      });
+    });
+
+    const travelDate = form.querySelector<HTMLInputElement>('input[name="travelDate"]');
+    const returnDate = form.querySelector<HTMLInputElement>('input[name="returnDate"]');
+    travelDate?.addEventListener('change', () => {
+      if (returnDate) {
+        returnDate.min = travelDate.value || today;
+        if (returnDate.value && returnDate.value < travelDate.value) {
+          setFieldError(returnDate, 'The return date should be on or after the travel date.');
+        }
+      }
+    });
+
+    // Pre-select a destination when arriving from a destination CTA.
+    const requestedDestination = new URLSearchParams(window.location.search).get('destination');
+    if (requestedDestination) {
+      const select = form.querySelector<HTMLSelectElement>('select[data-destination-select]');
+      if (select) {
+        const match = Array.from(select.options).find(
+          (option) => option.value.toLowerCase() === requestedDestination.toLowerCase()
+        );
+        if (match) select.value = match.value;
+      }
+    }
+
+    form.addEventListener('submit', (event) => {
+      event.preventDefault();
+      if (failure) {
+        failure.hidden = true;
+        failure.textContent = '';
+      }
+
+      const problems: FieldElement[] = [];
+      fields.forEach((field) => {
+        const message = validateField(field);
+        setFieldError(field, message);
+        if (message) problems.push(field);
+      });
+
+      if (problems.length) {
+        if (failure) {
+          failure.textContent = 'Please check the highlighted fields and try again.';
+          failure.hidden = false;
+        }
+        success?.classList.add('hidden');
+        const first = problems[0];
+        first.focus({ preventScroll: false });
+        first.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        return;
+      }
+
+      const lines = ['*New enquiry — Mr Tours & Rent a Car*', ''];
+      fields.forEach((field) => {
+        const value = field.value.trim();
+        if (!value) return;
+        const label = field.dataset.label ?? field.name;
+        lines.push(`${label}: ${field.type === 'date' ? formatDate(value) : value}`);
+      });
+
+      const contacts = Array.from(
+        form.querySelectorAll<HTMLInputElement>('input[data-contact]')
+      );
+      const selectedContact = contacts.find((input) => input.checked) ?? null;
+
+      // Prefer the chosen number; fall back to the primary configured number.
+      const number = selectedContact?.value || form.dataset.waPrimary || '';
+      if (selectedContact) {
+        lines.push(
+          '',
+          `Send to: ${selectedContact.dataset.label ?? 'WhatsApp'} (${selectedContact.value})`
+        );
+      }
+      lines.push('', `Sent from: ${window.location.href}`);
+
+      const url = `https://wa.me/${digitsOf(number)}?text=${encodeURIComponent(lines.join('\n'))}`;
+      if (fallback) fallback.href = url;
+
+      if (success) {
+        success.classList.remove('hidden');
+      }
+      if (submit) {
+        submit.disabled = true;
+        submit.setAttribute('aria-busy', 'true');
+      }
+      if (submitLabel) submitLabel.textContent = 'Opening WhatsApp…';
+
+      const popup = window.open(url, '_blank');
+      if (popup) {
+        popup.opener = null;
+      } else if (failure) {
+        failure.textContent =
+          'Your browser blocked the WhatsApp window. Use the link in the message panel to continue.';
+        failure.hidden = false;
+      }
+
+      window.setTimeout(() => {
+        if (submit) {
+          submit.disabled = false;
+          submit.removeAttribute('aria-busy');
+        }
+        if (submitLabel) submitLabel.textContent = originalLabel;
+      }, 1600);
+    });
+  });
+</script>

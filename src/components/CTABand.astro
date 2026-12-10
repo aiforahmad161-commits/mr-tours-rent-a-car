@@ -1,0 +1,79 @@
+---
+import { Image } from 'astro:assets';
+import { MessageCircle, Phone } from 'lucide-astro';
+import { business, waLink } from '../config/business';
+import { images, type ImageKey } from '../data/images';
+
+interface Props {
+  eyebrow?: string;
+  title: string;
+  accent?: string;
+  description: string;
+  message: string;
+  image?: ImageKey;
+  imageAlt?: string;
+  class?: string;
+}
+
+const {
+  eyebrow = 'Plan your journey',
+  title,
+  accent,
+  description,
+  message,
+  image = 'huny-autumn-road',
+  imageAlt = 'A mountain road lined with autumn trees in northern Pakistan',
+  class: className = '',
+} = Astro.props;
+---
+
+<section class:list={['relative isolate overflow-hidden bg-forest-900 text-white', className]}>
+  <Image
+    src={images[image]}
+    alt={imageAlt}
+    widths={[640, 960, 1280, 1600]}
+    sizes="100vw"
+    quality={76}
+    loading="lazy"
+    class="absolute inset-0 -z-20 h-full w-full object-cover"
+  />
+  <div class="absolute inset-0 -z-10 bg-gradient-to-r from-forest-900 via-forest-900/90 to-forest-900/25"></div>
+  <div class="absolute inset-0 -z-10 bg-forest-900/20"></div>
+
+  <div class="shell relative py-16 sm:py-20 lg:py-24">
+    <div class="max-w-2xl">
+      <p class="eyebrow eyebrow-light">{eyebrow}</p>
+      <h2 class="display-lg mt-5">
+        {title}
+        {accent && (
+          <>
+            {' '}
+            <em class="italic text-gold-light">{accent}</em>
+          </>
+        )}
+      </h2>
+      <p class="mt-5 max-w-xl text-[0.98rem] leading-relaxed text-white/70">{description}</p>
+
+      <div class="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+        <a
+          href={waLink(business.phones.primary.whatsapp, message)}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn btn-gold"
+        >
+          <MessageCircle size={17} stroke-width={1.9} aria-hidden="true" />
+          Enquire on WhatsApp
+        </a>
+        <a href={`tel:${business.phones.primary.tel}`} class="btn btn-outline-light">
+          <Phone size={16} stroke-width={1.9} aria-hidden="true" />
+          {business.phones.primary.display}
+        </a>
+      </div>
+
+      <p class="mt-5 text-[0.7rem] leading-relaxed text-white/45">
+        This opens WhatsApp with a written enquiry. Nothing is sent until you press send there.
+      </p>
+    </div>
+  </div>
+  <div class="absolute inset-x-0 bottom-0 h-px bg-gradient-to-r from-transparent via-gold/40 to-transparent"></div>
+</section>

@@ -1,0 +1,44 @@
+---
+import { Plus } from 'lucide-astro';
+import type { Faq } from '../data/faqs';
+
+interface Props {
+  faqs: Faq[];
+  id: string;
+  class?: string;
+}
+
+const { faqs, id, class: className = '' } = Astro.props;
+---
+
+<div class:list={['divide-y divide-ink/10 rounded-[1.25rem] border border-ink/10 bg-white', className]}>
+  {
+    faqs.map((faq) => (
+      <details class="faq-item group px-5 sm:px-7" name={`${id}-faq`}>
+        <summary class="flex items-start justify-between gap-6 py-5">
+          <span class="faq-question font-display text-[1.08rem] leading-snug text-ink transition sm:text-[1.15rem]">
+            {faq.question}
+          </span>
+          <span class="faq-icon mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-ink/15 text-ink transition duration-300 group-hover:border-gold group-hover:text-gold-ink">
+            <Plus size={14} aria-hidden="true" />
+          </span>
+        </summary>
+        <p class="max-w-2xl pb-6 pr-8 text-[0.9rem] leading-relaxed text-mist">
+          {faq.answer}
+        </p>
+      </details>
+    ))
+  }
+</div>
+
+<script>
+  // Keep the browser scroll position stable when an accordion closes above the viewport.
+  document.querySelectorAll<HTMLDetailsElement>('details.faq-item').forEach((details) => {
+    details.addEventListener('toggle', () => {
+      const rect = details.getBoundingClientRect();
+      if (!details.open && rect.top < 100) {
+        window.scrollBy({ top: rect.top - 120, behavior: 'smooth' });
+      }
+    });
+  });
+</script>

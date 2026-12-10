@@ -1,0 +1,35 @@
+---
+interface Crumb {
+  name: string;
+  href: string;
+}
+
+interface Props {
+  items: Crumb[];
+  light?: boolean;
+}
+
+const { items, light = false } = Astro.props;
+---
+
+<nav aria-label="Breadcrumb">
+  <ol class:list={['flex flex-wrap items-center gap-2 text-[0.7rem] font-semibold uppercase tracking-[0.12em]', light ? 'text-white/50' : 'text-mist']}>
+    {
+      items.map((item, index) => {
+        const isLast = index === items.length - 1;
+        return (
+          <li class="flex items-center gap-2">
+            {index > 0 && <span aria-hidden="true" class={light ? 'text-white/25' : 'text-ink/25'}>/</span>}
+            {isLast ? (
+              <span aria-current="page" class={light ? 'text-white/80' : 'text-ink/70'}>{item.name}</span>
+            ) : (
+              <a href={item.href} class:list={['transition', light ? 'hover:text-white' : 'hover:text-ink']}>
+                {item.name}
+              </a>
+            )}
+          </li>
+        );
+      })
+    }
+  </ol>
+</nav>

@@ -1,0 +1,60 @@
+---
+import { Image } from 'astro:assets';
+import Breadcrumbs from './Breadcrumbs.astro';
+import { images, type ImageKey } from '../data/images';
+
+interface Crumb {
+  name: string;
+  href: string;
+}
+
+interface Props {
+  eyebrow: string;
+  title: string;
+  accent?: string;
+  description: string;
+  image: ImageKey;
+  imageAlt: string;
+  breadcrumbs?: Crumb[];
+}
+
+const { eyebrow, title, accent, description, image, imageAlt, breadcrumbs } = Astro.props;
+const src = images[image];
+---
+
+<section class="relative isolate overflow-hidden bg-forest-900 text-white">
+  <Image
+    src={src}
+    alt={imageAlt}
+    widths={[640, 960, 1280, 1600, 1920]}
+    sizes="100vw"
+    quality={76}
+    loading="eager"
+    fetchpriority="high"
+    class="absolute inset-0 -z-20 h-full w-full object-cover"
+  />
+  <div class="absolute inset-0 -z-10 bg-gradient-to-r from-forest-900/95 via-forest-900/75 to-forest-900/30"></div>
+  <div class="absolute inset-0 -z-10 bg-gradient-to-t from-forest-900/85 via-transparent to-ink/40"></div>
+
+  <div class="shell relative pb-16 pt-8 sm:pb-20 lg:pb-24 lg:pt-12">
+    {breadcrumbs && <Breadcrumbs items={breadcrumbs} light />}
+
+    <div class="mt-10 max-w-3xl lg:mt-14">
+      <p class="eyebrow eyebrow-light">{eyebrow}</p>
+      <h1 class="mt-6 text-[clamp(2.5rem,5.4vw,4.4rem)] font-medium leading-[1.02] tracking-[-0.035em]">
+        {title}
+        {accent && (
+          <>
+            {' '}
+            <em class="italic text-gold-light">{accent}</em>
+          </>
+        )}
+      </h1>
+      <p class="mt-6 max-w-2xl text-[1.05rem] leading-relaxed text-white/70">
+        {description}
+      </p>
+      <slot />
+    </div>
+  </div>
+  <div class="absolute inset-x-0 bottom-0 h-px bg-gradient-to-r from-transparent via-gold/40 to-transparent"></div>
+</section>

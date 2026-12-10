@@ -1,0 +1,115 @@
+---
+import { MessageCircle, X } from 'lucide-astro';
+import { business, waLink, waMessages, whatsappNumbers } from '../config/business';
+
+const enabled = business.whatsapp.enabled;
+---
+
+{
+  enabled && (
+    <div data-wa-root class="fixed bottom-5 right-5 z-40 lg:bottom-7 lg:right-7">
+      <div
+        id="wa-panel"
+        data-wa-panel
+        class="wa-panel absolute bottom-[calc(100%+0.9rem)] right-0 w-[min(21rem,calc(100vw-2.5rem))] overflow-hidden rounded-2xl border border-ink/10 bg-white shadow-[0_30px_80px_-30px_rgba(23,26,29,0.5)]"
+        role="dialog"
+        aria-label="WhatsApp enquiry options"
+        inert
+      >
+        <div class="flex items-start justify-between gap-4 bg-forest-900 px-5 py-4 text-white">
+          <div>
+            <p class="font-display text-lg leading-tight">Chat with Mr Tours</p>
+            <p class="mt-1 text-xs leading-relaxed text-white/65">
+              Choose a contact to start your enquiry.
+            </p>
+          </div>
+          <button
+            type="button"
+            data-wa-close
+            class="-mr-1 -mt-1 inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-white/70 transition hover:bg-white/10 hover:text-white"
+            aria-label="Close WhatsApp options"
+          >
+            <X size={16} aria-hidden="true" />
+          </button>
+        </div>
+        <div class="space-y-2 p-3">
+          {whatsappNumbers.map((contact) => (
+            <a
+              href={waLink(contact.whatsapp, waMessages.general)}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="group flex items-center gap-3 rounded-xl px-3 py-3 transition hover:bg-ivory"
+            >
+              <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-forest/10 text-forest">
+                <MessageCircle size={18} stroke-width={1.8} aria-hidden="true" />
+              </span>
+              <span class="min-w-0 flex-1">
+                <span class="block text-[0.68rem] font-bold uppercase tracking-[0.14em] text-gold-ink">
+                  {contact.label}
+                </span>
+                <span class="block truncate text-sm font-semibold text-ink">{contact.display}</span>
+              </span>
+            </a>
+          ))}
+          <p class="px-3 pb-1 pt-2 text-[0.7rem] leading-relaxed text-mist">
+            WhatsApp opens with a ready-written message. Nothing is sent until you press send
+            there.
+          </p>
+        </div>
+      </div>
+
+      <button
+        type="button"
+        data-wa-toggle
+        aria-expanded="false"
+        aria-controls="wa-panel"
+        class="group flex h-14 w-14 items-center justify-center rounded-full bg-forest-900 text-gold-light shadow-[0_16px_40px_-12px_rgba(14,41,37,0.7)] ring-1 ring-white/15 transition hover:bg-forest hover:text-white focus-visible:outline-white"
+        aria-label="Open WhatsApp enquiry options"
+      >
+        <MessageCircle size={24} stroke-width={1.7} class="wa-icon-open" aria-hidden="true" />
+        <X size={22} stroke-width={1.8} class="wa-icon-close" aria-hidden="true" />
+      </button>
+    </div>
+  )
+}
+
+<script>
+  const root = document.querySelector<HTMLElement>('[data-wa-root]');
+  if (root) {
+    const toggle = root.querySelector<HTMLButtonElement>('[data-wa-toggle]');
+    const panel = root.querySelector<HTMLElement>('[data-wa-panel]');
+    const closeBtn = root.querySelector<HTMLButtonElement>('[data-wa-close]');
+
+    const setOpen = (open: boolean) => {
+      root.classList.toggle('is-open', open);
+      toggle?.setAttribute('aria-expanded', String(open));
+      if (panel) {
+        if (open) panel.removeAttribute('inert');
+        else panel.setAttribute('inert', '');
+      }
+      if (open) {
+        panel?.querySelector<HTMLAnchorElement>('a')?.focus({ preventScroll: true });
+      } else {
+        toggle?.focus({ preventScroll: true });
+      }
+    };
+
+    toggle?.addEventListener('click', () => {
+      setOpen(!root.classList.contains('is-open'));
+    });
+
+    closeBtn?.addEventListener('click', () => setOpen(false));
+
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && root.classList.contains('is-open')) {
+        setOpen(false);
+      }
+    });
+
+    document.addEventListener('click', (event) => {
+      if (!root.contains(event.target as Node) && root.classList.contains('is-open')) {
+        setOpen(false);
+      }
+    });
+  }
+</script>

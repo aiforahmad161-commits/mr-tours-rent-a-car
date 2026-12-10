@@ -1,0 +1,272 @@
+---
+import { ArrowUpRight, MapPin, Menu, MessageCircle, Phone, X } from 'lucide-astro';
+import Logo from './Logo.astro';
+import Button from './Button.astro';
+import { business, waLink, waMessages } from '../config/business';
+
+interface Props {
+  /** Transparent header over a cinematic hero (homepage only). */
+  overlay?: boolean;
+}
+
+const { overlay = false } = Astro.props;
+
+const path = Astro.url.pathname.replace(/\/+$/, '') || '/';
+const isActive = (href: string) =>
+  href === '/' ? path === '/' : path === href || path.startsWith(`${href}/`);
+
+const whatsappHref = waLink(business.phones.primary.whatsapp, waMessages.general);
+---
+
+<header
+  id="site-header"
+  class:list={[
+    'site-header fixed inset-x-0 top-0 z-50 border-b border-ink/10 bg-ivory',
+    overlay && 'lg:border-transparent',
+  ]}
+  data-overlay={overlay ? 'true' : 'false'}
+>
+  <!-- Utility bar -->
+  <div class="hidden border-b border-white/10 bg-forest-900 text-white/70 lg:block">
+    <div class="shell flex h-9 items-center justify-between gap-6">
+      <a
+        href={business.maps.shareUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="inline-flex min-w-0 items-center gap-2 text-[11px] font-medium tracking-wide transition hover:text-white"
+      >
+        <MapPin size={13} class="shrink-0 text-gold" aria-hidden="true" />
+        <span class="truncate">{business.address.full}</span>
+      </a>
+      <div class="flex shrink-0 items-center gap-4">
+        <span class="text-[10px] font-semibold uppercase tracking-[0.2em] text-gold-light/80">
+          Car rental &amp; Northern Areas tours
+        </span>
+        <span class="h-3 w-px bg-white/20" aria-hidden="true"></span>
+        <a
+          href={`tel:${business.phones.primary.tel}`}
+          class="inline-flex items-center gap-1.5 text-[11px] font-medium transition hover:text-white"
+        >
+          <Phone size={12} aria-hidden="true" />
+          {business.phones.primary.display}
+        </a>
+        <a
+          href={`tel:${business.phones.secondary.tel}`}
+          class="inline-flex items-center gap-1.5 text-[11px] font-medium transition hover:text-white"
+        >
+          <Phone size={12} aria-hidden="true" />
+          {business.phones.secondary.display}
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main bar -->
+  <div class="shell flex h-[68px] items-center justify-between gap-4 lg:h-[78px] lg:gap-8">
+    <a href="/" class="flex shrink-0 items-center" aria-label="Mr Tours & Rent a Car — home">
+      <Logo />
+    </a>
+
+    <nav class="hidden items-center gap-5 lg:flex" aria-label="Primary navigation">
+      {
+        business.nav.map((item) => (
+          <a
+            href={item.href}
+            class="nav-link"
+            aria-current={isActive(item.href) ? 'page' : undefined}
+          >
+            {item.label}
+          </a>
+        ))
+      }
+    </nav>
+
+    <div class="flex items-center gap-2.5">
+      <a
+        href={whatsappHref}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="hidden items-center justify-center gap-2 rounded-full bg-gold px-5 py-3 text-[0.8rem] font-bold text-ink transition hover:bg-gold-light lg:inline-flex"
+      >
+        <MessageCircle size={16} stroke-width={1.9} aria-hidden="true" />
+        Book Now
+      </a>
+
+      <a
+        href={whatsappHref}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="inline-flex h-10 w-10 items-center justify-center rounded-full bg-gold text-ink transition hover:bg-gold-light sm:hidden"
+        aria-label="Enquire on WhatsApp"
+      >
+        <MessageCircle size={18} stroke-width={1.9} aria-hidden="true" />
+      </a>
+
+      <button
+        type="button"
+        class="menu-toggle inline-flex h-11 w-11 items-center justify-center rounded-full border border-ink/15 text-ink transition hover:border-ink/40 lg:hidden"
+        aria-expanded="false"
+        aria-controls="mobile-menu"
+        data-menu-toggle
+        aria-label="Open menu"
+      >
+        <Menu size={21} stroke-width={1.8} class="menu-icon-open" aria-hidden="true" />
+        <X size={21} stroke-width={1.8} class="menu-icon-close hidden" aria-hidden="true" />
+      </button>
+    </div>
+  </div>
+</header>
+
+<!-- Mobile navigation panel -->
+<div
+  id="mobile-menu"
+  class="mobile-menu fixed inset-0 z-40 overflow-y-auto bg-forest-900 text-white lg:hidden"
+  role="dialog"
+  aria-modal="true"
+  aria-label="Site menu"
+  inert
+>
+  <div class="flex min-h-full flex-col px-5 pb-8 pt-[92px] sm:px-8">
+    <p class="eyebrow eyebrow-light">Menu</p>
+
+    <nav class="mt-7 flex flex-col" aria-label="Mobile navigation">
+      {
+        business.nav.map((item, index) => (
+          <a
+            href={item.href}
+            class:list={[
+              'group flex items-center justify-between border-b border-white/10 py-4',
+              isActive(item.href) ? 'text-white' : 'text-white/80',
+            ]}
+            aria-current={isActive(item.href) ? 'page' : undefined}
+          >
+            <span class="flex items-baseline gap-4">
+              <span class="text-[0.6rem] font-bold tracking-[0.2em] text-gold/80">
+                {String(index + 1).padStart(2, '0')}
+              </span>
+              <span class="font-display text-[1.6rem] leading-tight">{item.label}</span>
+            </span>
+            <ArrowUpRight
+              size={18}
+              class="text-white/35 transition group-hover:text-gold"
+              aria-hidden="true"
+            />
+          </a>
+        ))
+      }
+    </nav>
+
+    <div class="mt-8 rounded-2xl border border-white/10 bg-white/[0.04] p-5">
+      <p class="text-[0.62rem] font-bold uppercase tracking-[0.2em] text-gold-light">
+        Contact
+      </p>
+      <div class="mt-3 space-y-2">
+        <a
+          href={`tel:${business.phones.primary.tel}`}
+          class="flex items-center gap-3 text-sm text-white/85 transition hover:text-white"
+        >
+          <Phone size={15} class="text-gold" aria-hidden="true" />
+          {business.phones.primary.display}
+          <span class="text-[0.6rem] uppercase tracking-wider text-white/40">Primary</span>
+        </a>
+        <a
+          href={`tel:${business.phones.secondary.tel}`}
+          class="flex items-center gap-3 text-sm text-white/85 transition hover:text-white"
+        >
+          <Phone size={15} class="text-gold" aria-hidden="true" />
+          {business.phones.secondary.display}
+          <span class="text-[0.6rem] uppercase tracking-wider text-white/40">Secondary</span>
+        </a>
+        <p class="flex items-start gap-3 pt-2 text-[0.8rem] leading-relaxed text-white/55">
+          <MapPin size={15} class="mt-0.5 shrink-0 text-gold" aria-hidden="true" />
+          {business.address.full}
+        </p>
+      </div>
+      <Button
+        href={whatsappHref}
+        target="_blank"
+        icon="whatsapp"
+        class="mt-5 w-full"
+        variant="gold"
+      >
+        Enquire on WhatsApp
+      </Button>
+    </div>
+
+    <p class="mt-auto pt-8 text-[0.7rem] leading-relaxed text-white/35">
+      Mr Tours &amp; Rent a Car · Faisalabad, Pakistan
+    </p>
+  </div>
+</div>
+
+<script>
+  const header = document.getElementById('site-header');
+  const toggle = document.querySelector<HTMLButtonElement>('[data-menu-toggle]');
+  const panel = document.getElementById('mobile-menu');
+  const iconOpen = toggle?.querySelector<SVGElement>('.menu-icon-open');
+  const iconClose = toggle?.querySelector<SVGElement>('.menu-icon-close');
+  const body = document.body;
+  const desktop = window.matchMedia('(min-width: 1024px)');
+  let lastFocused: HTMLElement | null = null;
+
+  const onScroll = () => {
+    header?.classList.toggle('is-scrolled', window.scrollY > 24);
+  };
+  onScroll();
+  window.addEventListener('scroll', onScroll, { passive: true });
+
+  const isMenuOpen = () => panel?.classList.contains('is-open') ?? false;
+
+  const setMenu = (open: boolean) => {
+    if (!panel || !toggle) return;
+    panel.classList.toggle('is-open', open);
+    panel.toggleAttribute('inert', !open);
+    toggle.setAttribute('aria-expanded', String(open));
+    toggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+    iconOpen?.classList.toggle('hidden', open);
+    iconClose?.classList.toggle('hidden', !open);
+    body.classList.toggle('menu-open', open);
+
+    if (open) {
+      lastFocused = document.activeElement as HTMLElement;
+      window.setTimeout(() => {
+        panel.querySelector<HTMLAnchorElement>('a')?.focus({ preventScroll: true });
+      }, 60);
+    } else if (lastFocused) {
+      lastFocused.focus({ preventScroll: true });
+      lastFocused = null;
+    }
+  };
+
+  toggle?.addEventListener('click', () => setMenu(!isMenuOpen()));
+
+  panel?.querySelectorAll('a').forEach((link) => {
+    link.addEventListener('click', () => {
+      if (link.getAttribute('href')?.startsWith('#')) setMenu(false);
+    });
+  });
+
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && isMenuOpen()) setMenu(false);
+    if (event.key === 'Tab' && isMenuOpen() && panel) {
+      const focusable = Array.from(
+        panel.querySelectorAll<HTMLElement>('a[href], button:not([disabled])')
+      ).filter((el) => el.offsetParent !== null);
+      if (!focusable.length) return;
+      const first = focusable[0];
+      const last = focusable[focusable.length - 1];
+      if (event.shiftKey && document.activeElement === first) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault();
+        first.focus();
+      }
+    }
+  });
+
+  const closeOnDesktop = () => {
+    if (desktop.matches && isMenuOpen()) setMenu(false);
+  };
+  desktop.addEventListener('change', closeOnDesktop);
+</script>

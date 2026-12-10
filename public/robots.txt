@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+
+# The 404 page is not intended for indexing.
+Disallow: /404
+
+Sitemap: https://mr-tours-rent-a-car.pages.dev/sitemap-index.xml

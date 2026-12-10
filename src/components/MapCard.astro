@@ -1,0 +1,45 @@
+---
+import { MapPin, Navigation } from 'lucide-astro';
+import { business } from '../config/business';
+
+interface Props {
+  class?: string;
+  heightClass?: string;
+}
+
+const { class: className = '', heightClass = 'h-[360px] sm:h-[420px]' } = Astro.props;
+---
+
+<div class:list={['overflow-hidden rounded-[1.25rem] border border-ink/10 bg-sand', className]}>
+  <div class:list={['relative w-full', heightClass]}>
+    <iframe
+      src={business.maps.embedUrl}
+      title={`Google Map showing the area around ${business.name}, Faisalabad`}
+      class="absolute inset-0 h-full w-full border-0"
+      loading="lazy"
+      referrerpolicy="no-referrer-when-downgrade"
+      allowfullscreen
+    ></iframe>
+  </div>
+  <div class="flex flex-col gap-4 border-t border-ink/10 bg-white px-5 py-4 sm:flex-row sm:items-center sm:justify-between">
+    <div class="flex items-start gap-3">
+      <MapPin size={16} class="mt-0.5 shrink-0 text-gold-ink" aria-hidden="true" />
+      <div>
+        <p class="text-[0.78rem] font-semibold leading-snug text-ink">{business.address.full}</p>
+        <p class="mt-1 text-[0.68rem] leading-relaxed text-mist">
+          Map centred on the confirmed postal address. Please call ahead to confirm the meeting
+          point.
+        </p>
+      </div>
+    </div>
+    <a
+      href={business.maps.directionsUrl}
+      target="_blank"
+      rel="noopener noreferrer"
+      class="inline-flex shrink-0 items-center gap-2 text-[0.66rem] font-bold uppercase tracking-[0.14em] text-forest transition hover:text-gold-ink"
+    >
+      <Navigation size={13} aria-hidden="true" />
+      Directions
+    </a>
+  </div>
+</div>

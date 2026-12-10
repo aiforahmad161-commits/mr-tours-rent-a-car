@@ -1,0 +1,268 @@
+---
+import { Image } from 'astro:assets';
+import { ArrowUpRight, MapPin, MessageCircle } from 'lucide-astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import CTABand from '../components/CTABand.astro';
+import { business, waLink, waMessages } from '../config/business';
+import { images } from '../data/images';
+import { destinations } from '../data/destinations';
+
+const title = 'Destinations in Northern Pakistan | Hunza, Skardu, Naran | Mr Tours';
+const description =
+  'Explore Hunza Valley, Skardu, Naran, Kaghan Valley, Swat, Kalam, Murree and Fairy Meadows with Mr Tours & Rent a Car, Faisalabad.';
+
+const displayImages = {
+  'hunza-valley': 'hunza',
+  skardu: 'skardu',
+  naran: 'naran-lake',
+  'kaghan-valley': 'kaghan',
+  swat: 'swat',
+  kalam: 'kalam',
+  murree: 'murree-hills',
+  'fairy-meadows': 'fairy-nanga-parbat',
+} as const;
+
+const breadcrumbs = [
+  { name: 'Home', href: '/' },
+  { name: 'Destinations', href: '/destinations' },
+];
+
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'ItemList',
+  name: 'Destinations in Northern Pakistan',
+  itemListElement: destinations.map((destination, index) => ({
+    '@type': 'ListItem',
+    position: index + 1,
+    item: {
+      '@type': 'TouristDestination',
+      name: destination.name,
+      description: destination.description,
+      url: `${business.siteUrl}/destinations#${destination.slug}`,
+      address: {
+        '@type': 'PostalAddress',
+        addressRegion: destination.region,
+        addressCountry: 'PK',
+      },
+    },
+  })),
+};
+---
+
+<BaseLayout title={title} description={description} breadcrumbs={breadcrumbs} schema={schema}>
+  <PageHero
+    eyebrow="Destination guide"
+    title="The north, one"
+    accent="place at a time."
+    description="Eight destinations we plan journeys to from Faisalabad. Each has its own character, its own route and its own reasons to slow down."
+    image="hunza-passu"
+    imageAlt="The Passu Cones rising above the Hunza Valley in northern Pakistan"
+    breadcrumbs={breadcrumbs}
+  />
+
+  <!-- Quick navigation -->
+  <div class="sticky top-[68px] z-30 border-b border-ink/10 bg-ivory/95 backdrop-blur-md lg:top-[114px]">
+    <div class="shell">
+      <nav aria-label="Destinations on this page" class="no-scrollbar -mx-1 flex gap-1 overflow-x-auto py-3">
+        {
+          destinations.map((destination) => (
+            <a
+              href={`#${destination.slug}`}
+              data-spy-link={destination.slug}
+              class="shrink-0 rounded-full px-3.5 py-2 text-[0.7rem] font-semibold text-mist transition hover:bg-white hover:text-ink aria-[current=true]:bg-forest aria-[current=true]:text-white"
+            >
+              {destination.name}
+            </a>
+          ))
+        }
+      </nav>
+    </div>
+  </div>
+
+  <!-- Intro -->
+  <section class="shell pb-4 pt-14 lg:pt-20" aria-labelledby="destinations-intro">
+    <div class="grid gap-8 lg:grid-cols-12 lg:gap-16">
+      <div class="lg:col-span-7">
+        <p class="eyebrow">Where we travel</p>
+        <h2 id="destinations-intro" class="display-md mt-5">
+          Landscapes that change
+          <br />
+          <em class="italic text-gold-ink">with every valley.</em>
+        </h2>
+      </div>
+      <div class="lg:col-span-5">
+        <p class="text-[0.92rem] leading-relaxed text-mist">
+          From the poplar-lined roads of Hunza to the wide river valley at Skardu, these are
+          places to travel through rather than rush past. Pick a destination below, or message us
+          with a route of your own.
+        </p>
+        <a href="/tour-packages" class="text-link mt-5 text-[0.68rem]">See tour packages</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Destinations editorial -->
+  <div class="shell pb-16 pt-10 lg:pb-24 lg:pt-16">
+    <div class="space-y-14 lg:space-y-20">
+      {
+        destinations.map((destination, index) => {
+          const imageKey = displayImages[destination.slug as keyof typeof displayImages];
+          const reversed = index % 2 === 1;
+          return (
+            <article
+              id={destination.slug}
+              class="destination-row grid gap-7 border-t border-ink/10 pt-10 lg:grid-cols-12 lg:items-center lg:gap-14 lg:pt-14"
+            >
+              <div class:list={['lg:col-span-7', reversed && 'lg:order-2']} data-reveal>
+                <div class="media relative aspect-[16/11] overflow-hidden rounded-[1.25rem]">
+                  <Image
+                    src={images[imageKey]}
+                    alt={destination.imageAlt}
+                    widths={[640, 960, 1280, 1600]}
+                    sizes="(min-width: 1024px) 58vw, 100vw"
+                    quality={80}
+                    loading="lazy"
+                    class="h-full w-full object-cover"
+                  />
+                  <span class="absolute bottom-4 left-4 rounded-full bg-ink/45 px-3.5 py-1.5 text-[0.58rem] font-bold uppercase tracking-[0.14em] text-white/85 backdrop-blur-sm">
+                    {destination.name} · {destination.region}
+                  </span>
+                </div>
+              </div>
+
+              <div class:list={['lg:col-span-5', reversed && 'lg:order-1']} data-reveal>
+                <div class="flex items-center gap-3">
+                  <span class="font-display text-sm text-gold-ink">
+                    {String(index + 1).padStart(2, '0')}
+                  </span>
+                  <span class="h-px w-8 bg-gold/50" aria-hidden="true"></span>
+                  <span class="text-[0.6rem] font-bold uppercase tracking-[0.18em] text-mist">
+                    {destination.region}
+                  </span>
+                </div>
+
+                <h2 class="mt-4 font-display text-[2rem] leading-[1.08] text-ink sm:text-[2.35rem]">
+                  {destination.name}
+                </h2>
+                <p class="mt-2 font-display text-[1.05rem] italic text-gold-ink">
+                  {destination.tagline}
+                </p>
+                <p class="mt-4 text-[0.9rem] leading-relaxed text-mist">
+                  {destination.description}
+                </p>
+
+                <ul class="mt-5 flex flex-wrap gap-2">
+                  {destination.highlights.map((highlight) => (
+                    <li class="inline-flex items-center gap-1.5 rounded-full border border-ink/10 bg-white px-3 py-1.5 text-[0.66rem] font-semibold text-ink/70">
+                      <MapPin size={11} class="text-gold-ink" aria-hidden="true" />
+                      {highlight}
+                    </li>
+                  ))}
+                </ul>
+
+                <div class="mt-6 flex flex-wrap items-center gap-4">
+                  <a
+                    href={waLink(
+                      business.phones.primary.whatsapp,
+                      waMessages.tour(destination.name)
+                    )}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="btn btn-sm btn-forest"
+                  >
+                    <MessageCircle size={14} aria-hidden="true" />
+                    Enquire about {destination.name}
+                  </a>
+                  <a
+                    href="/tour-packages"
+                    class="inline-flex items-center gap-1.5 text-[0.64rem] font-bold uppercase tracking-[0.13em] text-ink/50 transition hover:text-ink"
+                  >
+                    Tour options
+                    <ArrowUpRight size={13} aria-hidden="true" />
+                  </a>
+                </div>
+              </div>
+            </article>
+          );
+        })
+      }
+    </div>
+  </div>
+
+  <!-- Travel notes -->
+  <section class="border-y border-ink/10 bg-sand py-16 lg:py-20" aria-labelledby="travel-notes-title">
+    <div class="shell">
+      <div class="grid gap-8 lg:grid-cols-12 lg:gap-16">
+        <div class="lg:col-span-4">
+          <p class="eyebrow">Travel notes</p>
+          <h2 id="travel-notes-title" class="display-md mt-5">
+            Worth knowing
+            <br />
+            <em class="italic text-gold-ink">before the north.</em>
+          </h2>
+        </div>
+        <div class="grid gap-6 sm:grid-cols-3 lg:col-span-8">
+          {[
+            {
+              title: 'Seasons matter',
+              text: 'Mountain roads, passes and viewpoints can be affected by weather. We discuss the current situation for your dates before confirming a route.',
+            },
+            {
+              title: 'No fixed schedule',
+              text: 'There is no public departure timetable. Every journey is arranged and confirmed individually around the traveller’s dates.',
+            },
+            {
+              title: 'Your pace counts',
+              text: 'Some travellers want long driving days; others want more stops. Tell us which pace suits you and the plan can reflect it.',
+            },
+          ].map((note) => (
+            <div class="border-t border-ink/15 pt-5">
+              <h3 class="font-display text-[1.15rem] text-ink">{note.title}</h3>
+              <p class="mt-2 text-[0.8rem] leading-relaxed text-mist">{note.text}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <CTABand
+    eyebrow="Found a place you like?"
+    title="Choose the destination."
+    accent="We’ll help with the rest."
+    description="Tell us which valley caught your attention, when you can travel and who is coming. We will suggest a route and prepare a quote."
+    message={waMessages.customTrip}
+    image="fairy-meadows"
+    imageAlt="Fairy Meadows with Nanga Parbat reflected in a still pond"
+  />
+</BaseLayout>
+
+<script>
+  const links = Array.from(document.querySelectorAll<HTMLAnchorElement>('[data-spy-link]'));
+  const sections = links
+    .map((link) => document.getElementById(link.dataset.spyLink ?? ''))
+    .filter((section): section is HTMLElement => section !== null);
+
+  if (sections.length && 'IntersectionObserver' in window) {
+    const setActive = (id: string) => {
+      links.forEach((link) => {
+        const active = link.dataset.spyLink === id;
+        if (active) link.setAttribute('aria-current', 'true');
+        else link.removeAttribute('aria-current');
+      });
+    };
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const visible = entries
+          .filter((entry) => entry.isIntersecting)
+          .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
+        if (visible) setActive(visible.target.id);
+      },
+      { rootMargin: '-30% 0px -55% 0px', threshold: [0, 0.2, 0.5] }
+    );
+
+    sections.forEach((section) => observer.observe(section));
+  }
+</script>

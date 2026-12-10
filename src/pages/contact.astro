@@ -1,0 +1,273 @@
+---
+import {
+  Clock,
+  MapPin,
+  MessageCircle,
+  Phone,
+  ShieldCheck,
+} from 'lucide-astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import EnquiryForm from '../components/EnquiryForm.astro';
+import MapCard from '../components/MapCard.astro';
+import FAQList from '../components/FAQList.astro';
+import { business, waLink, waMessages } from '../config/business';
+import { contactFaqs } from '../data/faqs';
+
+const title = 'Contact Mr Tours & Rent a Car | Faisalabad';
+const description =
+  'Contact Mr Tours & Rent a car in Faisalabad on Satayana Rd. Call +92 300 7123457 or +92 321 7818084, or send a WhatsApp enquiry about car rental and tours.';
+
+const breadcrumbs = [
+  { name: 'Home', href: '/' },
+  { name: 'Contact', href: '/contact' },
+];
+
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'ContactPage',
+  name: 'Contact Mr Tours & Rent a Car',
+  url: `${business.siteUrl}/contact`,
+  mainEntity: { '@id': `${business.siteUrl}/#business` },
+};
+
+const faqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: contactFaqs.map((faq) => ({
+    '@type': 'Question',
+    name: faq.question,
+    acceptedAnswer: { '@type': 'Answer', text: faq.answer },
+  })),
+};
+
+const numbers = [business.phones.primary, business.phones.secondary];
+---
+
+<BaseLayout title={title} description={description} breadcrumbs={breadcrumbs} schema={[schema, faqSchema]}>
+  <PageHero
+    eyebrow="Contact & enquiries"
+    title="Let’s start with"
+    accent="a conversation."
+    description="Call either number, send a WhatsApp message, or complete the enquiry form. Tell us where you want to go and when — we will take it from there."
+    image="murree-hills"
+    imageAlt="Sunset light over the hills around Murree, Pakistan"
+    breadcrumbs={breadcrumbs}
+  >
+    <div class="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+      <a href="#enquiry" class="btn btn-gold">Send an enquiry</a>
+      <a
+        href={waLink(business.phones.primary.whatsapp, waMessages.general)}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="btn btn-outline-light"
+      >
+        <MessageCircle size={16} aria-hidden="true" />
+        WhatsApp us
+      </a>
+    </div>
+  </PageHero>
+
+  <!-- Direct contact -->
+  <section class="shell py-16 lg:py-24" aria-labelledby="direct-title">
+    <div class="grid gap-10 lg:grid-cols-12 lg:gap-16">
+      <div class="lg:col-span-5">
+        <p class="eyebrow">Direct contact</p>
+        <h2 id="direct-title" class="display-md mt-5">
+          Two numbers,
+          <br />
+          <em class="italic text-gold-ink">one team.</em>
+        </h2>
+        <p class="mt-5 text-[0.92rem] leading-relaxed text-mist">
+          Both numbers belong to Mr Tours &amp; Rent a Car. Choose whichever is easier — calls are
+          welcome, and both numbers can receive WhatsApp messages.
+        </p>
+
+        <div class="mt-7 space-y-3">
+          {
+            numbers.map((phone, index) => (
+              <div class="card p-5">
+                <div class="flex items-center justify-between gap-4">
+                  <div>
+                    <p class="text-[0.58rem] font-bold uppercase tracking-[0.18em] text-gold-ink">
+                      {phone.label} number
+                    </p>
+                    <a
+                      href={`tel:${phone.tel}`}
+                      class="mt-1.5 block font-display text-[1.35rem] text-ink transition hover:text-forest"
+                    >
+                      {phone.display}
+                    </a>
+                  </div>
+                  <div class="flex shrink-0 gap-1.5">
+                    <a
+                      href={`tel:${phone.tel}`}
+                      class="flex h-10 w-10 items-center justify-center rounded-full border border-ink/10 text-forest transition hover:border-gold hover:text-gold-ink"
+                      aria-label={`Call ${phone.label.toLowerCase()} number ${phone.display}`}
+                    >
+                      <Phone size={16} aria-hidden="true" />
+                    </a>
+                    <a
+                      href={waLink(phone.whatsapp, waMessages.general)}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="flex h-10 w-10 items-center justify-center rounded-full bg-forest text-white transition hover:bg-forest-900"
+                      aria-label={`Message ${phone.label.toLowerCase()} number ${phone.display} on WhatsApp`}
+                    >
+                      <MessageCircle size={16} aria-hidden="true" />
+                    </a>
+                  </div>
+                </div>
+                <p class="mt-3 border-t border-ink/10 pt-3 text-[0.7rem] text-mist">
+                  {index === 0
+                    ? 'Primary contact for new enquiries.'
+                    : 'Alternative contact if the primary number is busy.'}
+                </p>
+              </div>
+            ))
+          }
+        </div>
+      </div>
+
+      <div class="lg:col-span-7" data-reveal>
+        <div class="rounded-[1.25rem] border border-ink/10 bg-white p-6 sm:p-8">
+          <p class="eyebrow">Visit the base</p>
+          <h3 class="mt-4 font-display text-[1.6rem] leading-tight text-ink">
+            Satayana Road, Faisalabad
+          </h3>
+          <div class="mt-5 space-y-4">
+            <a
+              href={business.maps.shareUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="flex items-start gap-3 text-[0.9rem] leading-relaxed text-ink/80 transition hover:text-forest"
+            >
+              <MapPin size={17} class="mt-0.5 shrink-0 text-gold-ink" aria-hidden="true" />
+              {business.address.full}
+            </a>
+            <p class="flex items-start gap-3 text-[0.82rem] leading-relaxed text-mist">
+              <Clock size={16} class="mt-0.5 shrink-0 text-gold-ink" aria-hidden="true" />
+              <span>
+                No fixed public walk-in hours are published here. Please call or message first so
+                we can confirm a suitable meeting time.
+              </span>
+            </p>
+            <p class="flex items-start gap-3 text-[0.82rem] leading-relaxed text-mist">
+              <ShieldCheck size={16} class="mt-0.5 shrink-0 text-gold-ink" aria-hidden="true" />
+              <span>
+                The map below is centred on the confirmed postal address. Use the directions link
+                for navigation on the day.
+              </span>
+            </p>
+          </div>
+
+          <div class="mt-6 flex flex-wrap gap-2.5 border-t border-ink/10 pt-5">
+            <a
+              href={business.maps.directionsUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn btn-sm btn-forest"
+            >
+              <MapPin size={14} aria-hidden="true" />
+              Get directions
+            </a>
+            <a
+              href={business.maps.shareUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn btn-sm btn-outline-dark"
+            >
+              Open in Google Maps
+            </a>
+          </div>
+        </div>
+
+        <div class="mt-6">
+          <MapCard heightClass="h-[320px] sm:h-[380px]" />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Enquiry form -->
+  <section id="enquiry" class="scroll-mt-28 border-y border-ink/10 bg-sand py-16 lg:py-24" aria-labelledby="contact-enquiry-title">
+    <div class="shell grid items-start gap-10 lg:grid-cols-12 lg:gap-16">
+      <div class="lg:col-span-5 lg:pt-2">
+        <p class="eyebrow">Send an enquiry</p>
+        <h2 id="contact-enquiry-title" class="display-md mt-5">
+          Tell us what
+          <br />
+          <em class="italic text-gold-ink">you have in mind.</em>
+        </h2>
+        <p class="mt-5 max-w-md text-[0.93rem] leading-relaxed text-mist">
+          Complete the form and choose which number should receive it. Your details are turned
+          into a WhatsApp message — you can review it before pressing send.
+        </p>
+
+        <ul class="mt-7 space-y-3 border-t border-ink/10 pt-6">
+          {[
+            'Car rental, tour or general question',
+            'Choose either WhatsApp number',
+            'No payment and no account required',
+          ].map((item) => (
+            <li class="flex items-start gap-2.5 text-[0.85rem] text-ink/80">
+              <span class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-gold" aria-hidden="true"></span>
+              {item}
+            </li>
+          ))}
+        </ul>
+
+        <div class="mt-7 rounded-[1.25rem] border border-ink/10 bg-white p-5">
+          <p class="text-[0.62rem] font-bold uppercase tracking-[0.18em] text-gold-ink">
+            Prefer to call?
+          </p>
+          <div class="mt-3 space-y-2">
+            {numbers.map((phone) => (
+              <a
+                href={`tel:${phone.tel}`}
+                class="flex items-center gap-3 text-[0.9rem] font-semibold text-ink transition hover:text-forest"
+              >
+                <Phone size={15} class="text-forest" aria-hidden="true" />
+                {phone.display}
+                <span class="text-[0.58rem] font-bold uppercase tracking-wider text-mist">
+                  {phone.label}
+                </span>
+              </a>
+            ))}
+          </div>
+        </div>
+      </div>
+
+      <div class="lg:col-span-7">
+        <EnquiryForm
+          id="contact-enquiry"
+          variant="contact"
+          title="Send an enquiry"
+          description="Complete the fields, choose a WhatsApp number, and continue the conversation there."
+          submitLabel="Continue on WhatsApp"
+          showNote={false}
+        />
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQs -->
+  <section class="shell py-16 lg:py-24" aria-labelledby="contact-faq-title">
+    <div class="grid gap-10 lg:grid-cols-12 lg:gap-16">
+      <div class="lg:col-span-4">
+        <p class="eyebrow">Before you message</p>
+        <h2 id="contact-faq-title" class="display-md mt-5">
+          A few quick
+          <br />
+          <em class="italic text-gold-ink">answers.</em>
+        </h2>
+        <p class="mt-5 text-[0.9rem] leading-relaxed text-mist">
+          If your question is not here, send it through the form or ask directly on WhatsApp.
+        </p>
+      </div>
+      <div class="lg:col-span-8">
+        <FAQList faqs={contactFaqs} id="contact" />
+      </div>
+    </div>
+  </section>
+</BaseLayout>

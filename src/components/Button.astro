@@ -1,0 +1,51 @@
+---
+import { ArrowRight, ArrowUpRight, MessageCircle, Phone, Send } from 'lucide-astro';
+
+interface Props {
+  href?: string;
+  variant?: 'gold' | 'forest' | 'ink' | 'outline-light' | 'outline-dark';
+  size?: 'md' | 'sm';
+  icon?: 'arrow' | 'arrow-up-right' | 'whatsapp' | 'phone' | 'send' | 'none';
+  type?: 'button' | 'submit';
+  target?: string;
+  rel?: string;
+  class?: string;
+  ariaLabel?: string;
+  id?: string;
+}
+
+const {
+  href,
+  variant = 'gold',
+  size = 'md',
+  icon = 'none',
+  type = 'button',
+  target,
+  rel,
+  class: className = '',
+  ariaLabel,
+  id,
+} = Astro.props;
+
+const Tag = href ? 'a' : 'button';
+const classes = ['btn', `btn-${variant}`, size === 'sm' && 'btn-sm', className]
+  .filter(Boolean)
+  .join(' ');
+---
+
+<Tag
+  id={id}
+  class={classes}
+  href={href}
+  type={href ? undefined : type}
+  target={target}
+  rel={target === '_blank' ? rel ?? 'noopener noreferrer' : rel}
+  aria-label={ariaLabel}
+>
+  <slot />
+  {icon === 'arrow' && <ArrowRight size={17} stroke-width={1.9} aria-hidden="true" />}
+  {icon === 'arrow-up-right' && <ArrowUpRight size={17} stroke-width={1.9} aria-hidden="true" />}
+  {icon === 'whatsapp' && <MessageCircle size={17} stroke-width={1.9} aria-hidden="true" />}
+  {icon === 'phone' && <Phone size={16} stroke-width={1.9} aria-hidden="true" />}
+  {icon === 'send' && <Send size={16} stroke-width={1.9} aria-hidden="true" />}
+</Tag>

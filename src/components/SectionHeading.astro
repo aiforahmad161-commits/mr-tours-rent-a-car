@@ -1,0 +1,48 @@
+---
+interface Props {
+  eyebrow?: string;
+  title: string;
+  accent?: string;
+  description?: string;
+  align?: 'left' | 'center';
+  light?: boolean;
+  class?: string;
+  id?: string;
+}
+
+const {
+  eyebrow,
+  title,
+  accent,
+  description,
+  align = 'left',
+  light = false,
+  class: className = '',
+  id,
+} = Astro.props;
+---
+
+<div
+  class:list={[
+    'flex flex-col gap-6 md:flex-row md:items-end md:justify-between',
+    align === 'center' && 'md:flex-col md:items-center md:text-center',
+    className,
+  ]}
+>
+  <div class:list={['max-w-2xl', align === 'center' && 'mx-auto']}>
+    {eyebrow && <p class:list={['eyebrow', light && 'eyebrow-light', align === 'center' && 'eyebrow-center']}>{eyebrow}</p>}
+    <h2 id={id} class:list={['display-lg mt-5', light ? 'text-white' : 'text-ink']}>
+      {title}
+      {accent && (
+        <>
+          {' '}
+          <em class:list={['italic', light ? 'text-gold-light' : 'text-gold-ink']}>{accent}</em>
+        </>
+      )}
+    </h2>
+    {description && (
+      <p class:list={['lede mt-5', light && 'text-white/65']}>{description}</p>
+    )}
+  </div>
+  <slot />
+</div>

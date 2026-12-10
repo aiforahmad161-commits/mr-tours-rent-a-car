@@ -1,0 +1,441 @@
+---
+import { Image } from 'astro:assets';
+import {
+  ArrowUpRight,
+  CalendarDays,
+  Check,
+  Compass,
+  MapPin,
+  MessageCircle,
+  Mountain,
+  Users,
+} from 'lucide-astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import SectionHeading from '../components/SectionHeading.astro';
+import EnquiryForm from '../components/EnquiryForm.astro';
+import FAQList from '../components/FAQList.astro';
+import CTABand from '../components/CTABand.astro';
+import { business, waLink, waMessages } from '../config/business';
+import { images, type ImageKey } from '../data/images';
+import { tourFaqs } from '../data/faqs';
+
+const title = 'Northern Pakistan Tour Packages | Hunza, Skardu & Naran | Mr Tours';
+const description =
+  'Customised Northern Pakistan tours from Faisalabad to Hunza, Skardu, Naran, Kaghan, Swat, Kalam, Murree and Fairy Meadows. Request a tailored itinerary and quote.';
+
+interface TourPackage {
+  name: string;
+  region: string;
+  image: ImageKey;
+  imageAlt: string;
+  description: string;
+  highlights: string[];
+  anchor: string;
+}
+
+const packages: TourPackage[] = [
+  {
+    name: 'Hunza Valley',
+    region: 'Gilgit-Baltistan',
+    image: 'hunza',
+    imageAlt: 'Golden autumn trees and mountain peaks in Hunza Valley',
+    description:
+      'Forts above the river, the turquoise water of Attabad Lake and the poplar-lined road towards Passu.',
+    highlights: ['Baltit Fort', 'Attabad Lake', 'Passu Cones'],
+    anchor: 'hunza-valley',
+  },
+  {
+    name: 'Skardu',
+    region: 'Gilgit-Baltistan',
+    image: 'skardu',
+    imageAlt: 'The wide Indus River valley near Skardu with mountains beyond',
+    description:
+      'A high valley of cold rivers and quiet lakes, with forts, long views and space to slow down.',
+    highlights: ['Shangrila Lake', 'Shigar Fort', 'Indus Valley'],
+    anchor: 'skardu',
+  },
+  {
+    name: 'Naran & Kaghan',
+    region: 'Khyber Pakhtunkhwa',
+    image: 'naran',
+    imageAlt: 'Turquoise water and snowy mountains at Saif-ul-Malook Lake',
+    description:
+      'The Kunhar River road, the colour of Saif-ul-Malook and meadow stops on the way to Babusar.',
+    highlights: ['Saif-ul-Malook', 'Shogran', 'Babusar Pass'],
+    anchor: 'naran',
+  },
+  {
+    name: 'Swat & Kalam',
+    region: 'Khyber Pakhtunkhwa',
+    image: 'kalam',
+    imageAlt: 'The Swat River flowing through the mountains at Kalam',
+    description:
+      'Riverside towns, pine-covered hills and the greener, quieter road up towards Mahodand.',
+    highlights: ['Malam Jabba', 'Ushu Forest', 'Mahodand Lake'],
+    anchor: 'swat',
+  },
+  {
+    name: 'Murree',
+    region: 'Punjab',
+    image: 'murree',
+    imageAlt: 'Sunset over the hills and rooftops of Murree',
+    description:
+      'A closer hill escape: pine air, ridge views and the familiar bustle of Mall Road.',
+    highlights: ['Mall Road', 'Kashmir Point', 'Ayubia'],
+    anchor: 'murree',
+  },
+  {
+    name: 'Fairy Meadows',
+    region: 'Gilgit-Baltistan',
+    image: 'fairy-meadows',
+    imageAlt: 'A grassy meadow with a reflecting pond facing Nanga Parbat',
+    description:
+      'A meadow at the foot of Nanga Parbat, reached by mountain road and a walk — a view worth the effort.',
+    highlights: ['Nanga Parbat', 'Beyal Camp', 'Raikot Bridge'],
+    anchor: 'fairy-meadows',
+  },
+];
+
+const quoteFactors = [
+  {
+    title: 'Route & days',
+    text: 'Where you want to go, how many nights you have and how much time you want at each stop.',
+    icon: Compass,
+  },
+  {
+    title: 'People & vehicle',
+    text: 'How many travellers, how much luggage and the kind of vehicle that suits the group.',
+    icon: Users,
+  },
+  {
+    title: 'Season & timing',
+    text: 'The month you are travelling and the pace you prefer on mountain roads.',
+    icon: CalendarDays,
+  },
+];
+
+const breadcrumbs = [
+  { name: 'Home', href: '/' },
+  { name: 'Tour Packages', href: '/tour-packages' },
+];
+
+const faqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: tourFaqs.map((faq) => ({
+    '@type': 'Question',
+    name: faq.question,
+    acceptedAnswer: { '@type': 'Answer', text: faq.answer },
+  })),
+};
+---
+
+<BaseLayout title={title} description={description} breadcrumbs={breadcrumbs} schema={faqSchema}>
+  <PageHero
+    eyebrow="Tours across northern Pakistan"
+    title="Journeys into the north,"
+    accent="built around you."
+    description="Hunza, Skardu, Naran, Kaghan, Swat, Kalam, Murree and Fairy Meadows — planned around your dates, your group and the places you want to see."
+    image="huny-autumn-road"
+    imageAlt="A road lined with golden autumn trees beneath mountains in Hunza, Pakistan"
+    breadcrumbs={breadcrumbs}
+  >
+    <div class="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+      <a href="#enquiry" class="btn btn-gold">
+        Request a custom quote
+        <ArrowUpRight size={16} aria-hidden="true" />
+      </a>
+      <a
+        href={waLink(business.phones.primary.whatsapp, waMessages.tour())}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="btn btn-outline-light"
+      >
+        <MessageCircle size={16} aria-hidden="true" />
+        Discuss a tour
+      </a>
+    </div>
+  </PageHero>
+
+  <!-- Package note -->
+  <section class="shell py-16 lg:py-24" aria-labelledby="packages-intro">
+    <div class="grid gap-10 lg:grid-cols-12 lg:gap-16">
+      <div class="lg:col-span-7" data-reveal>
+        <p class="eyebrow">No fixed packages, no invented prices</p>
+        <h2 id="packages-intro" class="display-md mt-5">
+          A trip should fit
+          <br />
+          <em class="italic text-gold-ink">the people taking it.</em>
+        </h2>
+        <div class="mt-6 space-y-4 text-[0.95rem] leading-relaxed text-mist">
+          <p>
+            Every tour we arrange is quoted individually. Two families travelling to Hunza in the
+            same month may need different vehicles, different stops and different amounts of time
+            — so we do not publish a single price for a destination.
+          </p>
+          <p>
+            Start with a destination and a rough date. We will ask a few questions, suggest a route
+            and prepare a quote for the arrangements you actually need.
+          </p>
+        </div>
+        <a href="/destinations" class="text-link mt-7">Explore all destinations</a>
+      </div>
+
+      <div class="lg:col-span-5" data-reveal>
+        <div class="rounded-[1.25rem] bg-forest p-6 text-white sm:p-7">
+          <p class="text-[0.62rem] font-bold uppercase tracking-[0.18em] text-gold-light">
+            What shapes your quote
+          </p>
+          <ul class="mt-5 space-y-5">
+            {
+              quoteFactors.map((factor) => (
+                <li class="flex gap-3.5">
+                  <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-white/8 text-gold-light">
+                    <factor.icon size={17} stroke-width={1.7} aria-hidden="true" />
+                  </span>
+                  <div>
+                    <h3 class="font-display text-[1.08rem] text-white">{factor.title}</h3>
+                    <p class="mt-1 text-[0.8rem] leading-relaxed text-white/60">{factor.text}</p>
+                  </div>
+                </li>
+              ))
+            }
+          </ul>
+          <p class="mt-6 border-t border-white/15 pt-5 text-[0.72rem] leading-relaxed text-white/45">
+            Hotel and meal arrangements can be discussed as part of your plan. Nothing is assumed
+            until it is confirmed with you.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Packages -->
+  <section class="border-y border-ink/10 bg-sand py-16 lg:py-24" aria-labelledby="destinations-list">
+    <div class="shell">
+      <SectionHeading
+        id="destinations-list"
+        eyebrow="Featured destinations"
+        title="Six journeys"
+        accent="to start with."
+        description="Choose a region below, or tell us if you have a different route in mind. Each card opens a pre-written WhatsApp enquiry for that destination."
+      />
+
+      <div class="mt-10 grid gap-6 sm:grid-cols-2 lg:mt-14 lg:grid-cols-3">
+        {
+          packages.map((pkg, index) => (
+            <article
+              class="group flex h-full flex-col overflow-hidden rounded-[1.25rem] border border-ink/10 bg-white transition duration-300 hover:-translate-y-1 hover:shadow-[0_30px_60px_-40px_rgba(23,26,29,0.45)]"
+              data-reveal
+            >
+              <a
+                href={`/destinations#${pkg.anchor}`}
+                class="media relative block aspect-[4/3] overflow-hidden"
+                aria-label={`View ${pkg.name} destination details`}
+              >
+                <Image
+                  src={images[pkg.image]}
+                  alt={pkg.imageAlt}
+                  widths={[480, 720, 960]}
+                  sizes="(min-width: 1024px) 31vw, (min-width: 640px) 48vw, 100vw"
+                  quality={78}
+                  loading="lazy"
+                  class="h-full w-full object-cover"
+                />
+                <span class="absolute left-4 top-4 rounded-full bg-ink/40 px-3 py-1.5 text-[0.58rem] font-bold uppercase tracking-[0.16em] text-white/85 backdrop-blur-sm">
+                  {pkg.region}
+                </span>
+                <span class="absolute right-4 top-4 font-display text-sm text-white/60">
+                  {String(index + 1).padStart(2, '0')}
+                </span>
+              </a>
+
+              <div class="flex flex-1 flex-col p-5 sm:p-6">
+                <h3 class="font-display text-[1.45rem] leading-tight text-ink">
+                  <a href={`/destinations#${pkg.anchor}`} class="transition hover:text-forest">
+                    {pkg.name}
+                  </a>
+                </h3>
+                <p class="mt-2.5 flex-1 text-[0.86rem] leading-relaxed text-mist">
+                  {pkg.description}
+                </p>
+
+                <ul class="mt-4 flex flex-wrap gap-x-3 gap-y-1.5 text-[0.62rem] font-semibold uppercase tracking-[0.08em] text-ink/55">
+                  {pkg.highlights.map((highlight) => (
+                    <li class="flex items-center gap-2">
+                      <span class="h-1 w-1 rounded-full bg-gold" aria-hidden="true"></span>
+                      {highlight}
+                    </li>
+                  ))}
+                </ul>
+
+                <div class="mt-5 flex flex-wrap items-center gap-x-4 gap-y-2 border-t border-ink/10 pt-4">
+                  <a
+                    href={waLink(business.phones.primary.whatsapp, waMessages.tour(pkg.name))}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="inline-flex items-center gap-1.5 text-[0.66rem] font-bold uppercase tracking-[0.13em] text-forest transition hover:text-gold-ink"
+                  >
+                    <MessageCircle size={14} aria-hidden="true" />
+                    Request a quote
+                  </a>
+                  <a
+                    href={`/destinations#${pkg.anchor}`}
+                    class="inline-flex items-center gap-1.5 text-[0.66rem] font-bold uppercase tracking-[0.13em] text-ink/50 transition hover:text-ink"
+                  >
+                    Details
+                    <ArrowUpRight size={13} aria-hidden="true" />
+                  </a>
+                </div>
+              </div>
+            </article>
+          ))
+        }
+      </div>
+
+      <p class="mt-8 text-center text-[0.8rem] text-mist">
+        Another route in mind?{' '}
+        <a href="#enquiry" class="font-semibold text-forest underline decoration-forest/30 underline-offset-4">
+          Tell us where you want to go
+        </a>
+        .
+      </p>
+    </div>
+  </section>
+
+  <!-- What a custom plan can include -->
+  <section class="shell py-16 lg:py-24" aria-labelledby="custom-title">
+    <div class="grid items-center gap-10 lg:grid-cols-2 lg:gap-16">
+      <div class="order-2 lg:order-1" data-reveal>
+        <p class="eyebrow">Custom travel arrangements</p>
+        <h2 id="custom-title" class="display-md mt-5">
+          More than
+          <em class="italic text-gold-ink">a destination list.</em>
+        </h2>
+        <p class="mt-5 text-[0.93rem] leading-relaxed text-mist">
+          A good tour is in the details between the stops. We discuss the shape of the trip with
+          you and keep the arrangements clear before you leave Faisalabad.
+        </p>
+
+        <ul class="mt-7 grid gap-x-8 gap-y-4 sm:grid-cols-2">
+          {[
+            'Route planning around your dates',
+            'Vehicle choice for the group and roads',
+            'Stopover and overnight planning',
+            'Discussion of hotel and meal needs',
+            'Departure from Faisalabad',
+            'A written WhatsApp enquiry trail',
+          ].map((item) => (
+            <li class="flex items-start gap-2.5 text-[0.85rem] text-ink/80">
+              <Check size={15} class="mt-0.5 shrink-0 text-gold-ink" aria-hidden="true" />
+              {item}
+            </li>
+          ))}
+        </ul>
+
+        <div class="mt-8 flex flex-wrap gap-3">
+          <a href="#enquiry" class="btn btn-forest">Plan my trip</a>
+          <a
+            href={`tel:${business.phones.primary.tel}`}
+            class="btn btn-outline-dark"
+          >
+            Call to discuss
+          </a>
+        </div>
+      </div>
+
+      <div class="relative order-1 lg:order-2" data-reveal>
+        <div class="media aspect-[4/3] overflow-hidden rounded-[1.25rem]">
+          <Image
+            src={images['hunza-passu']}
+            alt="The Passu Cones rising above the Hunza valley road"
+            widths={[640, 960, 1280]}
+            sizes="(min-width: 1024px) 48vw, 100vw"
+            quality={80}
+            loading="lazy"
+            class="h-full w-full object-cover"
+          />
+        </div>
+        <div class="absolute -bottom-4 left-4 right-4 flex items-center gap-3 rounded-xl bg-white px-4 py-3 shadow-lg sm:left-6 sm:right-auto">
+          <span class="flex h-9 w-9 items-center justify-center rounded-full bg-gold/15 text-gold-ink">
+            <Mountain size={17} aria-hidden="true" />
+          </span>
+          <div>
+            <p class="text-[0.78rem] font-semibold text-ink">Northern Areas focus</p>
+            <p class="text-[0.62rem] uppercase tracking-[0.12em] text-mist">Planned from Faisalabad</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Enquiry -->
+  <section id="enquiry" class="scroll-mt-28 border-y border-ink/10 bg-sand py-16 lg:py-24" aria-labelledby="tour-enquiry-title">
+    <div class="shell grid items-start gap-10 lg:grid-cols-12 lg:gap-16">
+      <div class="lg:col-span-5 lg:pt-2">
+        <p class="eyebrow">Tour enquiry</p>
+        <h2 id="tour-enquiry-title" class="display-md mt-5">
+          Tell us about
+          <br />
+          <em class="italic text-gold-ink">the trip you imagine.</em>
+        </h2>
+        <p class="mt-5 max-w-md text-[0.93rem] leading-relaxed text-mist">
+          Share your destination, departure city, dates and group. We will reply with a route and
+          a custom quote — including whatever arrangements you want us to look at.
+        </p>
+
+        <div class="mt-8 rounded-[1.25rem] border border-ink/10 bg-white p-5">
+          <p class="flex items-start gap-3 text-[0.82rem] leading-relaxed text-mist">
+            <MapPin size={16} class="mt-0.5 shrink-0 text-gold-ink" aria-hidden="true" />
+            <span>
+              <span class="font-semibold text-ink">Departing from Faisalabad?</span> Mention it in
+              the form and we will include the road journey in the plan.
+            </span>
+          </p>
+          <p class="mt-3 flex items-start gap-3 text-[0.82rem] leading-relaxed text-mist">
+            <Mountain size={16} class="mt-0.5 shrink-0 text-gold-ink" aria-hidden="true" />
+            <span>
+              Mountain conditions change with the season. We discuss the route and current plan
+              with you before anything is confirmed.
+            </span>
+          </p>
+        </div>
+      </div>
+
+      <div class="lg:col-span-7">
+        <EnquiryForm id="tour-enquiry" variant="tour" submitLabel="Request my tour quote" />
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQs -->
+  <section class="shell py-16 lg:py-24" aria-labelledby="tour-faq-title">
+    <div class="grid gap-10 lg:grid-cols-12 lg:gap-16">
+      <div class="lg:col-span-4">
+        <p class="eyebrow">FAQs</p>
+        <h2 id="tour-faq-title" class="display-md mt-5">
+          Planning
+          <br />
+          <em class="italic text-gold-ink">questions.</em>
+        </h2>
+        <p class="mt-5 text-[0.9rem] leading-relaxed text-mist">
+          From pricing to inclusions — the things worth clarifying before a northern journey.
+        </p>
+      </div>
+      <div class="lg:col-span-8">
+        <FAQList faqs={tourFaqs} id="tour" />
+      </div>
+    </div>
+  </section>
+
+  <CTABand
+    eyebrow="Ready when you are"
+    title="One message is"
+    accent="a good place to start."
+    description="Send your destination, dates and group size. We will come back with a route and a custom quote for your journey."
+    message={waMessages.customTrip}
+    image="attabad-lake"
+    imageAlt="Attabad Lake in Hunza with turquoise water and mountain slopes"
+  />
+</BaseLayout>
